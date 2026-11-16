@@ -349,7 +349,7 @@
 
             <div class="proposal-actions compact-actions">
               <button class="btn btn-primary" id="a-copy-summary" type="button">複製結果</button>
-              <button class="btn btn-outline" type="button" onclick="GPPropertyPrint.print('toolA')">產出 PDF</button>
+              <button class="btn btn-outline" type="button" onclick="GPPropertyPdf.exportPdf('toolA',this)">產出 PDF</button>
             </div>
           </div>
         </div>
@@ -544,7 +544,7 @@
           </div>
           <div class="proposal-actions">
             <button class="btn btn-primary" id="b-copy-summary" type="button">複製結果</button>
-            <button class="btn btn-outline" type="button" onclick="GPPropertyPrint.print('toolB')">產出 PDF</button>
+            <button class="btn btn-outline" type="button" onclick="GPPropertyPdf.exportPdf('toolB',this)">產出 PDF</button>
           </div>
         </div></div>
       </div>
@@ -718,7 +718,7 @@
 
           <div class="proposal-actions">
             <button class="btn btn-primary" id="d-copy-summary" type="button">複製結果</button>
-            <button class="btn btn-outline" type="button" onclick="GPPropertyPrint.print('toolD')">產出 PDF</button>
+            <button class="btn btn-outline" type="button" onclick="GPPropertyPdf.exportPdf('toolD',this)">產出 PDF</button>
           </div>
         </div></div>
       </div>
@@ -864,7 +864,7 @@
           <p class="advisor-note" id="q-payoff-copy">快速試算會用 <span data-q-tool-name>PFK</span> 解約金對照剩餘房貸，回推可能一次結清房貸的年度。</p>
           <div class="proposal-actions compact-actions">
             <button class="btn btn-primary" id="q-copy-summary" type="button">複製結果</button>
-            <button class="btn btn-outline" type="button" onclick="GPPropertyPrint.print('quickCalc')">產出提案 PDF</button>
+            <button class="btn btn-outline" type="button" onclick="GPPropertyPdf.exportPdf('quickCalc',this)">產出提案 PDF</button>
           </div>
         </div>
       </div>
@@ -887,7 +887,7 @@
           <div class="quick-table-summary" id="q-table-summary">目前試算會顯示 <span data-q-tool-name>PFK</span> 解約金超過剩餘房貸的年度。</div>
           <div class="proposal-actions compact-actions">
             <button class="btn btn-primary" id="q-copy-table" type="button">複製此方案</button>
-            <button class="btn btn-outline" type="button" onclick="GPPropertyPrint.print('quickCalc')">產出提案 PDF</button>
+            <button class="btn btn-outline" type="button" onclick="GPPropertyPdf.exportPdf('quickCalc',this)">產出提案 PDF</button>
           </div>
         </div>
       </div>
@@ -930,7 +930,7 @@
             <div class="hero-actions" style="margin-top:12px">
               <button class="btn btn-primary" data-go="conceptA">切換 ROUTE A (現行減壓)</button>
               <button class="btn btn-gold" data-go="conceptB">切換 ROUTE B (退休活化)</button>
-              <button class="btn btn-outline" type="button" onclick="GPPropertyPrint.print('calculator')">產出 PDF</button>
+              <button class="btn btn-outline" type="button" onclick="GPPropertyPdf.exportPdf('calculator',this)">產出 PDF</button>
             </div>
           </div>
         </div></div>
@@ -952,7 +952,8 @@
 <script src="../../products/pf566/products/PF566/data.js"></script>
 <script src="../../products/pf566/products/PF566/paid-up-data.js"></script>
 <script src="../../products/pf566/engines/engine-retirement-income.js"></script>
-<script src="js/app.js?v=20261015-fx"></script><div id="copyToast" class="copy-toast">已成功複製規劃結論至剪貼簿</div>
+<script src="js/app.js?v=20261015-fx"></script>
+<script src="js/pdf-export.js?v=20261116"></script><div id="copyToast" class="copy-toast">已成功複製規劃結論至剪貼簿</div>
 
 
 </body></html>

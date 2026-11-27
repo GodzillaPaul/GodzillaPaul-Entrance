@@ -570,7 +570,7 @@ table.illu tr.surv-row td { background: var(--milestone) !important; }
         </div>
         <div class="info-col">
           <div class="info-years-big"><span id="ig-period-big">6</span><span class="info-years-unit">年</span></div>
-          <div class="info-row-item">一年存 <strong id="ig-C">—</strong> 萬，只要存 <strong id="ig-period-text">6</strong> 年<span id="ig-paidup-tag"></span></div>
+          <div class="info-row-item">一年存 <strong id="ig-C">—</strong> 萬，只要存 <strong id="ig-period-text">6</strong> 年</div>
           <div class="info-row-item">退休時帳戶增值到 <strong id="ig-D">—</strong> 萬</div>
           <div class="info-row-item">省下 <strong id="ig-E">—</strong> 萬</div>
           <div class="info-divider"></div>
@@ -1069,8 +1069,6 @@ function updateInfographic(amtWan, tbl, paidUpResult) {
   const igPeriodTxt = document.getElementById('ig-period-text');
   if (igPeriodEl) igPeriodEl.textContent = igPeriod;
   if (igPeriodTxt) igPeriodTxt.textContent = igPeriod;
-  const igPaidUpTag = document.getElementById('ig-paidup-tag');
-  if (igPaidUpTag) igPaidUpTag.textContent = paidUpResult ? '，之後減額繳清' : '';
   document.getElementById('ig-C').textContent = fmt(C);
   document.getElementById('ig-D').textContent = fmt(D);
   document.getElementById('ig-E').textContent = fmt(E_);

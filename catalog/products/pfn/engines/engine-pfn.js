@@ -87,6 +87,12 @@
 
       out.push({ yr, age: Number(age)+yr-1, paidUp: M, cumPaidUp: cumN, bonus: K, death, surr, surv, cumSurv });
     }
+    // 費率表固定 111 年，投保年齡越大、保單越早結束；結束後身故、解約、生存金全為 0 的年度不列出（否則會列到 150 歲）
+    while (out.length > 1) {
+      const last = out[out.length - 1];
+      if (last.death || last.surr || last.surv) break;
+      out.pop();
+    }
     return out;
   }
   function amtWanFromNyrTotal(totalTWD, gender, age, prodKey, fxRate, discCfg){

@@ -383,7 +383,8 @@
     const summary = text('#summary-pill', '');
     const periodMatch = summary.match(/(?:躉繳|[0-9N]+\s*年期|[0-9]+\s*退|[0-9]+\s*年)/);
     const discountMatch = summary.match(/折扣率\s*([0-9.]+%)/);
-    const conditionParts = [periodMatch && periodMatch[0], `${amount} 萬`, `${genderLabel}${text('#h-age')}歲`, discountMatch && `折扣率 ${discountMatch[1]}`].filter(Boolean);
+    const paidUpMatch = summary.match(/減額繳清：已繳\s*([0-9]+)\s*年/);
+    const conditionParts = [periodMatch && periodMatch[0], `${amount} 萬`, `${genderLabel}${text('#h-age')}歲`, paidUpMatch ? `減額繳清：繳 ${paidUpMatch[1]} 年` : (discountMatch && `折扣率 ${discountMatch[1]}`)].filter(Boolean);
     return {
       productName,
       genderLabel,
@@ -420,14 +421,20 @@
     const variantYears = text('#ig-retire-years-l', '20');
     const retireAge = text('#ig-X-l', firstSurvAge);
     const highlight = id => text(id, '—');
-    const hasInfographic = document.getElementById('info-section') && text('#ig-C', '') !== '';
+    // 比較圖被隱藏時，DOM 裡留的是舊數字，不能拿來用
+    const infoSection = document.getElementById('info-section');
+    const hasInfographic = !!infoSection && infoSection.style.display !== 'none' && text('#ig-C', '') !== '';
+    // 繳費年數讀頁面實際值（PFN 為 10／20 年、減額繳清為已繳年數），沒有才退回商品年期
+    const summaryPeriod = (text('#summary-pill', '').match(/([0-9]+)\s*年期/) || [])[1];
+    const payYears = text('#ig-period-text', '') || text('#ig-period-big', '') || summaryPeriod || '6';
+    const paidUpTag = text('#ig-paidup-tag', '');
     const left = {
       title: '富邦幫你存',
       age,
       amount: highlight('#ig-H') || '—',
-      years: '6',
+      years: payYears,
       lines: hasInfographic ? [
-        ['一年存', `${highlight('#ig-C')} 萬，只要存 6 年`],
+        ['一年存', `${highlight('#ig-C')} 萬，只要存 ${payYears} 年${paidUpTag}`],
         ['退休時帳戶增值到', `${highlight('#ig-D')} 萬`],
         ['省下', `${highlight('#ig-E')} 萬`],
       ] : [

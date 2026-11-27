@@ -570,7 +570,7 @@ table.illu tr.surv-row td { background: var(--milestone) !important; }
         </div>
         <div class="info-col">
           <div class="info-years-big"><span id="ig-period-big">6</span><span class="info-years-unit">年</span></div>
-          <div class="info-row-item">一年存 <strong id="ig-C">—</strong> 萬，只要存 <strong id="ig-period-text">6</strong> 年</div>
+          <div class="info-row-item">一年存 <strong id="ig-C">—</strong> 萬，只要存 <strong id="ig-period-text">6</strong> 年<span id="ig-paidup-tag"></span></div>
           <div class="info-row-item">退休時帳戶增值到 <strong id="ig-D">—</strong> 萬</div>
           <div class="info-row-item">省下 <strong id="ig-E">—</strong> 萬</div>
           <div class="info-divider"></div>
@@ -881,8 +881,8 @@ function recompute() {
   if (rows) {
     renderTable(rows, prem, paidUpResult);
     document.getElementById('tbl-section').style.display = 'block';
-    if (paidUpResult) document.getElementById('info-section').style.display = 'none';
-    else updateInfographic(amtWan, rows);
+    // 減額繳清時比較圖改用減額後的表格與實際繳費年數，不再隱藏
+    updateInfographic(amtWan, rows, paidUpResult);
   }
   document.getElementById('empty-msg').style.display = 'none';
 }
@@ -1036,7 +1036,7 @@ function renderRetireMode() {
 }
 
 // ====== INFOGRAPHIC（吃 --accent，男 mint 女 桃紅） ======
-function updateInfographic(amtWan, tbl) {
+function updateInfographic(amtWan, tbl, paidUpResult) {
   const sec = document.getElementById('info-section');
   if (!tbl || tbl.length === 0) { sec.style.display = 'none'; return; }
   const firstSurvRow = tbl.find(r => r.surv > 0);
@@ -1047,7 +1047,8 @@ function updateInfographic(amtWan, tbl) {
   const A = state.insAge, X = variant.retireAge;
   const prem = E.computePremium(state.prod, state.gender, state.insAge, amtWan, fx, discCfg());
 
-  const igPeriod = getPeriod();
+  // 減額繳清：只繳到第 N 年，之後不再繳費
+  const igPeriod = paidUpResult ? paidUpResult.paidYears : getPeriod();
   // C = 年繳折扣後保費(萬台幣)
   const C = Math.round(prem.premTWD / 10000 * 10) / 10;
   const D = Math.round(firstSurvRow.surr * fx / 10000 * 10) / 10;
@@ -1068,6 +1069,8 @@ function updateInfographic(amtWan, tbl) {
   const igPeriodTxt = document.getElementById('ig-period-text');
   if (igPeriodEl) igPeriodEl.textContent = igPeriod;
   if (igPeriodTxt) igPeriodTxt.textContent = igPeriod;
+  const igPaidUpTag = document.getElementById('ig-paidup-tag');
+  if (igPaidUpTag) igPaidUpTag.textContent = paidUpResult ? '，之後減額繳清' : '';
   document.getElementById('ig-C').textContent = fmt(C);
   document.getElementById('ig-D').textContent = fmt(D);
   document.getElementById('ig-E').textContent = fmt(E_);
@@ -1080,7 +1083,7 @@ function updateInfographic(amtWan, tbl) {
   document.getElementById('ig-K').textContent = fmt(K);
   document.getElementById('ig-L').textContent = fmt(L);
   document.getElementById('ig-M').textContent = fmt(M);
-  document.getElementById('ig-N').textContent = shortfall > 0 ? fmt(L) + ' + 不足 ' + fmt(shortfall) + ' 萬' : fmt(N);
+  document.getElementById('ig-N').textContent = shortfall > 0 ? fmt(L) + ' + 不足 ' + fmt(shortfall) : fmt(N);
   document.getElementById('ig-X-l').textContent = X;
   document.getElementById('ig-X-r').textContent = X;
   document.getElementById('ig-retire-years-l').textContent = 85 - X;
@@ -1479,6 +1482,6 @@ function init() {
 init();
 </script>
 <script>window.GP_PRODUCT_PDF = { productKind: "income", vendorBase: "../assets/vendor/", logoSrc: "../../../login-assets/icon-512x512.png" };</script>
-<script src="../pdf-export.js"></script>
+<script src="../pdf-export.js?v=20261127"></script>
 </body>
 </html>

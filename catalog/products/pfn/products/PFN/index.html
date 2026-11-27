@@ -558,7 +558,7 @@ table.illu tr.surv-row td { background: var(--milestone) !important; }
 <!-- 商品設定 + 精算資料 + 引擎 -->
 <script src="config.js"></script>
 <script src="data.js"></script>
-<script src="../../engines/engine-pfn.js"></script>
+<script src="../../engines/engine-pfn.js?v=20261127"></script>
 
 <script>
 // ============================================================
@@ -863,7 +863,7 @@ function updateInfographic(amtWan, tbl) {
   document.getElementById('ig-K').textContent = fmt(K);
   document.getElementById('ig-L').textContent = fmt(L);
   document.getElementById('ig-M').textContent = fmt(M);
-  document.getElementById('ig-N').textContent = shortfall > 0 ? fmt(L) + ' + 不足 ' + fmt(shortfall) + ' 萬' : fmt(N);
+  document.getElementById('ig-N').textContent = shortfall > 0 ? fmt(L) + ' + 不足 ' + fmt(shortfall) : fmt(N);
   document.getElementById('ig-X-l').textContent = X;
   document.getElementById('ig-X-r').textContent = X;
   document.getElementById('ig-retire-years-l').textContent = 85 - X;
@@ -1276,6 +1276,6 @@ function init() {
 init();
 </script>
 <script>window.GP_PRODUCT_PDF = { productKind: "income", vendorBase: "../../../assets/vendor/", logoSrc: "../../../../../login-assets/icon-512x512.png" };</script>
-<script src="../../../pdf-export.js"></script>
+<script src="../../../pdf-export.js?v=20261127"></script>
 </body>
 </html>

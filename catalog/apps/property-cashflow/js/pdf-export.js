@@ -124,7 +124,42 @@
     return pages;
   }
 
+  // 快速試算：改用 proposal-pdf.js 的 A4 橫式提案書（6 頁）
+  async function exportProposal(button){
+    var label=button?button.textContent:'',prep=null,file=null;
+    var mobile=matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<900;
+    var scale=mobile?1.6:2;
+    injectStyle();
+    try{
+      if(button){button.disabled=true;button.textContent='正在製作 PDF…';}
+      showProgress('準備版面…');
+      await nextPaint();
+      await ensureLibs();
+      prep=await window.GPProposal.prepare();
+      var pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+      for(var i=0;i<prep.pages.length;i++){
+        showProgress('第 '+(i+1)+' / '+prep.pages.length+' 頁');
+        prep.pages.forEach(function(p,idx){p.style.display=idx===i?'flex':'none';});
+        await nextPaint();
+        var canvas=await window.html2canvas(prep.pages[i],{scale:scale,backgroundColor:'#FAF8F3',logging:false,useCORS:true,
+          width:window.GPProposal.PAGE_W,height:window.GPProposal.PAGE_H,windowWidth:1400,scrollX:0,scrollY:0});
+        if(i)pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',0,0,297,210,undefined,'FAST');
+        canvas.width=canvas.height=0;
+        await nextPaint();
+      }
+      file=new File([pdf.output('blob')],prep.filename,{type:'application/pdf'});
+    }catch(err){
+      console.error(err);closeOverlay();alert('PDF 製作失敗：'+(err&&err.message||err));
+    }finally{
+      if(prep&&prep.root)prep.root.remove();
+      if(button){button.disabled=false;button.textContent=label;}
+      if(file)showDone(file);
+    }
+  }
+
   async function exportPdf(kind,button){
+    if(kind==='quickCalc'&&window.GPProposal)return exportProposal(button);
     if(!window.GPPropertyPrint){alert('報告元件尚未載入，請重新整理頁面');return;}
     var label=button?button.textContent:'',root=null,file=null;
     var mobile=matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<900;

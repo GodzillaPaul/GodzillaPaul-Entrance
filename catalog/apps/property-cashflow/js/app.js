@@ -1105,6 +1105,26 @@
     html+=appendix(p1,'方案一年度明細','附錄 A')+appendix(p2,'方案二年度明細','附錄 B');
     return html;
   }
+  // 提案 PDF（proposal-pdf.js）用的快速試算資料
+  window.GPQuickProposalData=function(){
+    calcQ();
+    var p1=quickPlanCache.p1,p2=quickPlanCache.p2,loan=Math.max(num('q-total-loan'),0),years=clamp(Math.round(num('q-extra-years'))||20,1,40),rate=num('q-extra-rate');
+    var monthlyPay=qMethod==='equal'?pay(loan,rate,years):interestOnly(loan,rate);
+    var fund=getFund('q-fund')||{};
+    function plan(p){
+      return {kind:p.kind,investWan:p.investWan,pfkWan:p.pfkBudgetWan,borrowWan:p.kind==='p2'?p.pfk.annualBudgetWan:0,
+        income:p.monthlyIncome,policy:p.policyCost,net:p.monthlyIncome-monthlyPay-p.policyCost,payoff:p.payoffYear,after:p.monthlyIncome-p.policyCost,
+        balance:p.rows.map(function(r){return r.balance}),surr:p.rows.map(function(r){return r.unavailable?null:r.surr})};
+    }
+    var a=plan(p1),b=plan(p2),rec;
+    // 與畫面結論一致：先比結清年度，同年度再比每月現金流
+    if(a.payoff&&b.payoff) rec=a.payoff<b.payoff?a:b.payoff<a.payoff?b:(b.net>=a.net?b:a);
+    else rec=a.payoff?a:b.payoff?b:(b.net>=a.net?b:a);
+    return {client:(($('q-client')||{}).value||'').trim(),age:num('q-ins-age'),sex:(($('q-ins-sex')||{}).value==='2')?'女性':'男性',
+      loanWan:loan,years:years,rate:rate,method:qMethod==='equal'?'本息平均攤還':'理財型循環息',monthlyPay:monthlyPay,
+      fund:fund.code||fundCode(fund.name),fundName:fund.name||'',currency:fund.currency||'USD',fx:num('q-fx'),
+      tool:quickToolLabel(),toolDetail:qTool==='PF65'?'PF65 六年期・繳兩年後減額繳清':'PFK 兩年期',p1:a,p2:b,rec:rec.kind};
+  };
   function prepareReport(kind){
     var root=$('print-report-root');
     if(!root){

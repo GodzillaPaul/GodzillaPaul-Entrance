@@ -338,6 +338,7 @@
   function selectedRowsForPdf(rows) {
     if (!rows || !rows.length) return [];
     const kind = options.productKind;
+    const fullYears = Math.max(11, Number(options.fullYears) || 11);
     const maxRows = kind === 'income' ? 34 : 48;
     const selected = new Set();
     const addRow = row => { if (row) selected.add(row); };
@@ -345,7 +346,7 @@
     const addAge = age => addRow(rows.find(r => r.age === age));
     const lastYear = rows[rows.length - 1].year;
 
-    for (let yr = 1; yr <= 11; yr += 1) addYear(yr);
+    for (let yr = 1; yr <= fullYears; yr += 1) addYear(yr);
     for (let yr = 15; yr <= lastYear; yr += 5) addYear(yr);
 
     let firstMarkerAge = 64;
@@ -366,7 +367,10 @@
       if (selected.size >= maxRows) break;
       if (row.year >= fillStartYear && !selected.has(row)) selected.add(row);
     }
-    return rows.filter(row => selected.has(row)).slice(0, maxRows);
+    const picked = rows.filter(row => selected.has(row));
+    if (picked.length <= maxRows) return picked;
+    const lastRow = rows[rows.length - 1];
+    return picked.filter(row => row !== lastRow).slice(0, maxRows - 1).concat(lastRow);
   }
 
   function findCell(row, headers, needles) {

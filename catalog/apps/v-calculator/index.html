@@ -1038,7 +1038,7 @@ input::placeholder {
 </div>
 
 
-<script src="../shared/monthly-dividend-funds.js?v=20261030"></script>
+<script src="../shared/monthly-dividend-funds.js?v=20261217"></script>
 <script>
 // ===== 設定 =====
 const MONTHLY_FUND_SOURCE = window.GP_MONTHLY_DIVIDEND;
@@ -1584,9 +1584,11 @@ function applyFundMarketPayload(payload) {
       fund.navDate = normalizeDate(item.navDate) || fund.navDate || today();
       updated++;
     }
-    if (fund.dynamicRate && isFinite(Number(item.rate)) && Number(item.rate) > 0) {
+    const liveRateDate = normalizeDate(item.rateDate);
+    if (fund.dynamicRate && isFinite(Number(item.rate)) && Number(item.rate) > 0
+        && liveRateDate && (!fund.rateDate || liveRateDate >= fund.rateDate)) {
       fund.rate = Number(item.rate);
-      fund.rateDate = normalizeDate(item.rateDate) || fund.rateDate || today();
+      fund.rateDate = liveRateDate;
     }
     fund._officialUpdated = true;
     if (item.currency) fund.currency = item.currency;

@@ -102,7 +102,7 @@
       var fund=market.funds.find(function(f){return fundCode(f.name).toUpperCase()===code});
       if(!fund)return;
       if(isFinite(Number(item.nav))&&Number(item.nav)>0){fund.nav=Number(item.nav);fund.navDate=normalizeDate(item.navDate)||fund.navDate;updated++}
-      if(fund.dynamicRate&&isFinite(Number(item.rate))&&Number(item.rate)>0){fund.rate=Number(item.rate);fund.rateDate=normalizeDate(item.rateDate)||fund.rateDate}
+      var liveRateDate=normalizeDate(item.rateDate); if(fund.dynamicRate&&isFinite(Number(item.rate))&&Number(item.rate)>0&&liveRateDate&&(!fund.rateDate||liveRateDate>=fund.rateDate)){fund.rate=Number(item.rate);fund.rateDate=liveRateDate}
       fund._officialUpdated=true;
       if(item.currency)fund.currency=item.currency;
     });

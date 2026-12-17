@@ -47,3 +47,11 @@ package.json            Netlify Identity 伺服器驗證套件
 ## 測試提醒
 
 Netlify Identity 需要 HTTPS 與已啟用的 Netlify 專案。一般本機伺服器與 `file://` 會顯示「本機預覽」並略過會員驗證，方便檢查版面；正式部署仍由 Netlify CDN 的 `/catalog/*` 角色規則保護。完整邀請、登入與 CDN 角色規則仍應在 Netlify 部署網址測試。
+
+## 月配息基金提解率（預先公告）
+
+- 預設值在 `catalog/apps/shared/monthly-dividend-funds.js`，三個工具（月配息、資產加速器、房產現金流）共用。
+- 每次開啟或更新時，會先查官方網站（`netlify/functions/fund-market.mjs`），再查 Google Sheet。
+- **官方或 Sheet 的配息日期必須 ≥ 預設檔的 `rateDate`，才會覆蓋提解率。**
+- 投信提前公告下個月的提解率時：把該基金的 `rate` 改成新值、`rateDate` 改成下個月 1 號，再把三個工具 HTML 裡的 `monthly-dividend-funds.js?v=` 版本號更新。等官網出現該月的配息紀錄後，就會自動回到即時查詢值，不需要再改回來。
+- 2026-12-17：ACE17 預先套用 2027/01 起的提解率 0.7155（`rateDate: 2027-01-01`）。

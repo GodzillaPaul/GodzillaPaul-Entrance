@@ -283,10 +283,10 @@
   const RETIRE_MIN_MONTHLY = 2000;
   const RETIRE_MAX_MONTHLY = 200000;
 
-  function retirementTrial(S, totalMonthly) {
+  function retirementTrial(S, totalMonthly, forceType) {
     const iAge = Math.round(S.currentAge);
     const sex = S.gender === 'F' ? 'F' : 'M';
-    const ptype = iAge <= MAX_AGE_BY_TYPE.A ? 'A' : 'B';
+    const ptype = forceType === 'B' || iAge > MAX_AGE_BY_TYPE.A ? 'B' : 'A';
     const workYears = S.retirementAge - iAge;
     const payYears = workYears + 1;
     const ms = Math.max(RETIRE_MIN_MONTHLY, Math.min(RETIRE_MAX_MONTHLY_TARGET, totalMonthly));
@@ -302,12 +302,12 @@
 
     let si = calcMinSA(at, iAge, sex);
     let rows = iAge > MAX_AGE_BY_TYPE.B ? [] : run(si);
-    let saRaised = false;
+    let saRaised = false, feasible = rows.length > 0;
     if (rows.length && blocked(rows)) {
       const maxSA = calcMaxSA(at, iAge, sex);
       const maxRows = run(maxSA);
       if (blocked(maxRows)) {
-        si = maxSA; rows = maxRows;
+        si = maxSA; rows = maxRows; feasible = false;   // 保額調到最高仍有保費被拒收
       } else {
         let lo = si, hi = maxSA;                 // 以千元為單位二分搜尋
         while (hi - lo > 1000) {
@@ -325,24 +325,54 @@
       year: r.yr, age: r.age, av: r.av, db: r.death, sv: r.av, cum: r.cumPaid
     }));
     const idx = Math.min(workYears, res.length - 1);
-    return { sv: idx >= 0 ? res[idx].sv : 0, ms, me, at, sw, si, res, ptype, saRaised };
+    return { sv: idx >= 0 ? res[idx].sv : 0, ms, me, at, sw, si, res, ptype, saRaised, feasible };
   }
 
-  function retirementGoalSeek(S, capDist) {
-    let lo = RETIRE_MIN_MONTHLY, hi = RETIRE_MAX_MONTHLY;
-    const first = retirementTrial(S, lo);
-    if (first.sv >= capDist) return Object.assign(first, { reached: true });
-    const top = retirementTrial(S, hi);
-    if (top.sv < capDist) return Object.assign(top, { reached: false });   // 上限月存仍不足
-    for (let i = 0; i < 40; i++) {
+  // 只在「繳費期間保費都能全額繳入」的月存範圍內搜尋：
+  // 月存過高時，超額保費會因條款第十一條被拒收，帳面月存不代表真的存得進去。
+  function retirementGoalSeekType(S, capDist, ptype) {
+    const trial = m => retirementTrial(S, m, ptype);
+    const first = trial(RETIRE_MIN_MONTHLY);
+    if (!first.feasible) return Object.assign(first, { reached: first.sv >= capDist, maxSv: first.sv });
+
+    // 1) 找出可全額繳入的最高月存
+    let okM = RETIRE_MIN_MONTHLY, badM = RETIRE_MAX_MONTHLY + RETIRE_STEP;
+    if (trial(RETIRE_MAX_MONTHLY).feasible) okM = RETIRE_MAX_MONTHLY;
+    else {
+      badM = RETIRE_MAX_MONTHLY;
+      while (badM - okM > RETIRE_STEP) {
+        const mid = Math.round((okM + badM) / 2 / RETIRE_STEP) * RETIRE_STEP;
+        if (mid <= okM || mid >= badM) break;
+        if (trial(mid).feasible) okM = mid; else badM = mid;
+      }
+    }
+    const top = trial(okM);
+    if (top.sv < capDist) return Object.assign(top, { reached: false, maxSv: top.sv });
+
+    // 2) 在可繳入範圍內找達標的最低月存
+    if (first.sv >= capDist) return Object.assign(first, { reached: true, maxSv: top.sv });
+    let lo = RETIRE_MIN_MONTHLY, hi = okM;
+    while (hi - lo > RETIRE_STEP) {
       const mid = Math.round((lo + hi) / 2 / RETIRE_STEP) * RETIRE_STEP;
       if (mid <= lo || mid >= hi) break;
-      if (retirementTrial(S, mid).sv >= capDist) hi = mid; else lo = mid;
+      const t = trial(mid);
+      if (t.feasible && t.sv >= capDist) hi = mid; else lo = mid;
     }
-    let best = hi;
-    // 微調：往下找仍達標的最低月存
-    while (best - RETIRE_STEP >= RETIRE_MIN_MONTHLY && retirementTrial(S, best - RETIRE_STEP).sv >= capDist) best -= RETIRE_STEP;
-    return Object.assign(retirementTrial(S, best), { reached: true });
+    return Object.assign(trial(hi), { reached: true, maxSv: top.sv });
+  }
+
+  // 甲型、乙型都試算：甲型保額比例限制較嚴，年紀大、月存高時超額保費常被拒收，
+  // 乙型（身故給付 = 保額 + 帳戶價值）較不受限。取能達標且月存最低者；都達不到則取退休時帳戶價值較高者。
+  function retirementGoalSeek(S, capDist) {
+    const iAge = Math.round(S.currentAge);
+    const a = iAge <= MAX_AGE_BY_TYPE.A ? retirementGoalSeekType(S, capDist, 'A') : null;
+    const b = retirementGoalSeekType(S, capDist, 'B');
+    if (!a) return b;
+    const monthly = r => r.ms + r.me;
+    if (a.reached && b.reached) return monthly(b) < monthly(a) ? b : a;
+    if (a.reached) return a;
+    if (b.reached) return b;
+    return b.sv > a.sv ? b : a;
   }
 
   global.UNDEngine = Object.freeze({

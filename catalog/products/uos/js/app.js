@@ -123,11 +123,7 @@
     activeScn = 0;
     const { scns } = res;
 
-    $('first-year-body').innerHTML = scns.map(s => {
-      const r = s.rows[0];
-      const cost = r.fee + r.coi;
-      return `<tr class="row-visible"><td>${pctLabel(s.ror)}</td><td>${fmt(r.premium)}</td><td class="neg">${fmt(cost)}</td><td class="pos">${fmt(r.premium - cost)}</td></tr>`;
-    }).join('');
+
 
     $('scn-tabs').innerHTML = scns.map((s, i) =>
       `<button type="button" class="scn-tab${i === 0 ? ' active' : ''}" data-i="${i}">報酬率 ${pctLabel(s.ror)}</button>`).join('');

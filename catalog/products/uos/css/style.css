@@ -950,3 +950,5 @@ tr.row-lapsed td { color: var(--red, #c0392b); font-weight: 800; }
 .cash-table td.ok { color: #15803d; font-weight: 700; }
 .cash-table td.warn { color: #b45309; font-weight: 700; }
 .cash-table tr.row-mine td { background: rgba(31,127,168,.08); font-weight: 700; }
+.detail-toggle { margin: 14px 0 4px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(31,127,168,.35); background: rgba(31,127,168,.08); color: #1f7fa8; font-weight: 700; font-size: 13px; cursor: pointer; }
+.detail-toggle:hover { background: rgba(31,127,168,.15); }

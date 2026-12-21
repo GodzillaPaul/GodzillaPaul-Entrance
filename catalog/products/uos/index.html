@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UOS 試算工具</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261221d">
+<link rel="stylesheet" href="css/style.css?v=20261221f">
 <link rel="stylesheet" href="css/animate.css">
 <link rel="icon" href="../../../login-assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="../../../login-assets/favicon-16x16.png">
@@ -111,11 +111,6 @@
         <input type="number" id="cash-ratio" value="5" min="5" max="100" step="1" inputmode="numeric">
         <span class="hint">扣保險成本用，最低 5%；其餘放配息標的</span>
       </div>
-      <div class="field">
-        <label>貨幣帳戶宣告利率（%）</label>
-        <input type="number" id="cash-rate" value="0.635" min="0" max="10" step="0.005">
-        <span class="hint">115/12 NTD01：0.635%</span>
-      </div>
     </div>
 
     <button class="calc-btn" id="calc-btn" type="button">
@@ -132,11 +127,8 @@
     <div class="card result-card" data-card="r1">
       <div class="card-title">
         <div class="card-title-icon icon-teal" aria-hidden="true"></div>
-        保單基本資訊
+        投保當年度費用
       </div>
-      <div class="metrics-grid" id="info-cards"></div>
-
-      <div class="subsection-label">投保當年度費用及用於投資之保費金額</div>
       <div class="tbl-wrap">
         <table class="scn-summary">
           <thead><tr><th>假設投資報酬率</th><th>當年度保費 (A)</th><th>當年度費用 (B)</th><th>用於投資 (A)−(B)</th></tr></thead>
@@ -153,25 +145,26 @@
       </div>
       <div class="cash-lead" id="cash-lead"></div>
 
-      <div class="subsection-label">可支付保險成本年數（配置比例 × 報酬率）</div>
       <div class="tbl-wrap">
         <table class="cash-table">
-          <thead id="cash-ratio-head"></thead>
-          <tbody id="cash-ratio-body"></tbody>
+          <thead><tr><th>報酬率</th><th>可支付年數</th><th>貨幣帳戶用盡</th><th>累計扣除</th></tr></thead>
+          <tbody id="cash-sum-body"></tbody>
         </table>
       </div>
 
-      <div class="subsection-label">逐年明細</div>
-      <div class="scn-tabs" id="cash-tabs"></div>
-      <div class="tbl-wrap">
-        <table class="cash-table">
-          <thead><tr><th>年度（年齡）</th><th>保險成本</th><th>貨幣帳戶支付</th><th>配息標的支付</th><th>貨幣帳戶餘額</th></tr></thead>
-          <tbody id="cash-detail-body"></tbody>
-        </table>
+      <button type="button" class="detail-toggle" id="cash-toggle" aria-expanded="false">顯示逐年明細 ▾</button>
+      <div id="cash-detail" style="display:none">
+        <div class="scn-tabs" id="cash-tabs"></div>
+        <div class="tbl-wrap">
+          <table class="cash-table">
+            <thead><tr><th>年度（年齡）</th><th>保險成本</th><th>貨幣帳戶支付</th><th>配息標的支付</th><th>貨幣帳戶餘額</th></tr></thead>
+            <tbody id="cash-detail-body"></tbody>
+          </table>
+        </div>
       </div>
       <div class="uos-note">
         <p>‧保險成本先扣貨幣帳戶，不足再扣配息標的（條款第十一條）；首月成本自投入金額扣除。</p>
-        <p>‧貨幣帳戶依宣告利率按月複利估算；配息標的依情境報酬率成長，配息全領出時請看 0% 或負報酬。</p>
+        <p>‧貨幣帳戶不計利息（保守估計）；配息標的依情境報酬率成長，配息全領出時請看 0% 或負報酬。</p>
       </div>
     </div>
 
@@ -208,8 +201,8 @@
 
 </div><!-- /page -->
 
-<script src="js/uos-engine.js?v=20261221d"></script>
-<script src="js/app.js?v=20261221d"></script>
+<script src="js/uos-engine.js?v=20261221f"></script>
+<script src="js/app.js?v=20261221f"></script>
 <script src="js/animate.js"></script>
 </body>
 </html>

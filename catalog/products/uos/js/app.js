@@ -10,12 +10,11 @@
   let lastResult = null;
   let activeScn = 0;
   let activeCash = 0;
-  const CASH_COMPARE = [5, 10, 15, 20, 25, 30];
 
   function fmt(n) { return Math.round(n).toLocaleString('zh-TW'); }
   function pctLabel(r) {
-    const v = Math.round(r * 10000) / 100;
-    return (v > 0 ? '' : '') + v.toFixed(2) + '%';
+    const v = Math.round(r * 10000) / 100 || 0;   /* 避免顯示 -0.00% */
+    return v.toFixed(2) + '%';
   }
 
   function parseRoc(s) {
@@ -108,42 +107,26 @@
     if (!Number.isInteger(cashPct) || cashPct < 5 || cashPct > 100) {
       return { error: '新臺幣貨幣帳戶配置比例須為 5%～100% 的整數（每檔最低 5%、以 1% 為單位）' };
     }
-    const cashRatePct = Number($('cash-rate').value);
-    if (!Number.isFinite(cashRatePct) || cashRatePct < 0 || cashRatePct > 10) {
-      return { error: '貨幣帳戶宣告利率須介於 0% ～ 10%' };
-    }
-
     const ror = rorPct / 100;
     const vu15 = $('vu15').value === '1';
-    const scns = E.scenarios(ror).map(r => ({ ror: r, rows: E.simulate({ age, sex, ptype, premium, SA, ror: r, vu15 }) }));
-    const cashBase = { age, sex, ptype, premium, SA, vu15, cashRate: cashRatePct / 100 };
-    const cash = scns.map(s => ({
-      ror: s.ror,
-      mine: E.simulateCash({ ...cashBase, ror: s.ror, cashRatio: cashPct / 100 }),
-      compare: CASH_COMPARE.map(p => ({ pct: p, res: E.simulateCash({ ...cashBase, ror: s.ror, cashRatio: p / 100 }) }))
-    }));
-    return { inp, SA, range, scns, vu15, cash, cashPct, cashRatePct };
+    /* 報酬率輸入 0% 時，四個情境會重複，只保留不重複的情境 */
+    const rors = E.scenarios(ror).map(r => Math.round(r * 1e6) / 1e6 || 0).filter((r, i, a) => a.indexOf(r) === i);
+    const scns = rors.map(r => ({ ror: r, rows: E.simulate({ age, sex, ptype, premium, SA, ror: r, vu15 }) }));
+    /* 貨幣帳戶不計利息（宣告利率不得為負，以 0% 保守估計） */
+    const cashBase = { age, sex, ptype, premium, SA, vu15, cashRate: 0 };
+    const cash = scns.map(s => ({ ror: s.ror, mine: E.simulateCash({ ...cashBase, ror: s.ror, cashRatio: cashPct / 100 }) }));
+    return { inp, SA, range, scns, vu15, cash, cashPct };
   }
 
   function renderResults(res) {
     lastResult = res;
     activeScn = 0;
-    const { inp, SA, scns } = res;
-    const feeRate = E.premiumFeeRate(inp.premium);
-    const main = scns[0].rows;
-    const y1 = main[0];
-    $('info-cards').innerHTML = `
-      <div class="metric"><div class="metric-label">保險年齡</div><div class="metric-val">${inp.age} 歲</div></div>
-      <div class="metric"><div class="metric-label">型別</div><div class="metric-val sm">${inp.ptype === 'A' ? '甲型 UOSA' : '乙型 UOSB'}</div></div>
-      <div class="metric"><div class="metric-label">躉繳保險費</div><div class="metric-val sm">${fmt(inp.premium)}</div></div>
-      <div class="metric"><div class="metric-label">保費費用（${(feeRate * 100).toFixed(0)}%）</div><div class="metric-val sm">${fmt(y1.fee)}</div></div>
-      <div class="metric"><div class="metric-label">基本保額</div><div class="metric-val sm">${fmt(SA)}</div></div>
-      <div class="metric"><div class="metric-label">VU15｜貨幣帳戶</div><div class="metric-val sm">${res.vu15 ? '是' : '否'}｜${res.cashPct}%</div></div>`;
+    const { scns } = res;
 
     $('first-year-body').innerHTML = scns.map(s => {
       const r = s.rows[0];
       const cost = r.fee + r.coi;
-      return `<tr><td>${pctLabel(s.ror)}</td><td>${fmt(r.premium)}</td><td class="neg">${fmt(cost)}</td><td class="pos">${fmt(r.premium - cost)}</td></tr>`;
+      return `<tr class="row-visible"><td>${pctLabel(s.ror)}</td><td>${fmt(r.premium)}</td><td class="neg">${fmt(cost)}</td><td class="pos">${fmt(r.premium - cost)}</td></tr>`;
     }).join('');
 
     $('scn-tabs').innerHTML = scns.map((s, i) =>
@@ -231,30 +214,34 @@
   }
 
   function renderCash() {
-    const { cash, cashPct, cashRatePct } = lastResult;
+    const { cash, cashPct } = lastResult;
     activeCash = 0;
+    const paidOf = r => r.exhausted ? r.rows[r.exhausted.yr - 1].cumCash : r.rows[r.rows.length - 1].cumCash;
     const first = cash[0].mine;
     const c0 = coverText(first);
-    const paid0 = first.exhausted ? first.rows[first.exhausted.yr - 1].cumCash : first.rows[first.rows.length - 1].cumCash;
     $('cash-lead').innerHTML =
-      `貨幣帳戶 <b>${cashPct}%</b>（約 ${fmt(first.cashStart)} 元，利率 ${cashRatePct}%）：以 ${pctLabel(cash[0].ror)} 情境，` +
-      (c0.ok ? `<b>全期足以支付保險成本</b>` : `可支付約 <b>${c0.years}</b>，到 <b>${first.exhausted.age} 歲</b>`) +
-      `，累計扣 ${fmt(paid0)} 元。`;
+      `貨幣帳戶 <b>${cashPct}%</b>（約 ${fmt(first.cashStart)} 元）：報酬率 ${pctLabel(cash[0].ror)} 時，` +
+      (c0.ok ? `<b>全期足以支付保險成本</b>` : `可支付約 <b>${c0.years}</b>，到 <b>${first.exhausted.age} 歲</b>用盡`) +
+      `，累計扣 ${fmt(paidOf(first))} 元。`;
 
-    $('cash-ratio-head').innerHTML = `<tr><th>配置比例</th>${cash.map(c => `<th>${pctLabel(c.ror)}</th>`).join('')}</tr>`;
-    const pcts = CASH_COMPARE.includes(cashPct) ? CASH_COMPARE : [...CASH_COMPARE, cashPct].sort((a, b) => a - b);
-    $('cash-ratio-body').innerHTML = pcts.map(p => {
-      const cells = cash.map(c => {
-        const hit = c.compare.find(x => x.pct === p);
-        const t = coverText(hit ? hit.res : c.mine);
-        return `<td class="${t.ok ? 'ok' : ''}">${t.ok ? '足夠' : t.years + `<span class="muted">（${(hit ? hit.res : c.mine).exhausted.age} 歲）</span>`}</td>`;
-      }).join('');
-      return `<tr class="row-visible${p === cashPct ? ' row-mine' : ''}"><td>${p}%${p === cashPct ? '（目前）' : ''}</td>${cells}</tr>`;
+    $('cash-sum-body').innerHTML = cash.map(c => {
+      const t = coverText(c.mine);
+      return `<tr class="row-visible"><td>${pctLabel(c.ror)}</td>
+        <td class="${t.ok ? 'ok' : 'warn'}">${t.ok ? (c.mine.rows[c.mine.rows.length - 1].lapsed ? `保單停效（${c.mine.rows[c.mine.rows.length - 1].age} 歲）` : '全期足夠') : t.years}</td>
+        <td>${c.mine.exhausted ? `${c.mine.exhausted.age} 歲` : '<span class="muted">—</span>'}</td>
+        <td>${fmt(paidOf(c.mine))}</td></tr>`;
     }).join('');
 
     $('cash-tabs').innerHTML = cash.map((c, i) =>
       `<button type="button" class="scn-tab${i === 0 ? ' active' : ''}" data-i="${i}">${pctLabel(c.ror)}</button>`).join('');
+    setCashDetail(false);
     renderCashDetail();
+  }
+
+  function setCashDetail(open) {
+    $('cash-detail').style.display = open ? '' : 'none';
+    $('cash-toggle').setAttribute('aria-expanded', String(open));
+    $('cash-toggle').textContent = open ? '收合逐年明細 ▴' : '顯示逐年明細 ▾';
   }
 
   function renderCashDetail() {
@@ -298,6 +285,7 @@
       activeScn = +b.dataset.i;
       renderTable();
     });
+    $('cash-toggle').addEventListener('click', () => setCashDetail($('cash-detail').style.display === 'none'));
     $('cash-tabs').addEventListener('click', e => {
       const b = e.target.closest('.scn-tab');
       if (!b || !lastResult) return;

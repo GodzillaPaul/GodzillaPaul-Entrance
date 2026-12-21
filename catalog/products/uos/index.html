@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UOS 試算工具</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261221d">
+<link rel="stylesheet" href="css/animate.css">
+<link rel="icon" href="../../../login-assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../login-assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../login-assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../../login-assets/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../login-assets/apple-touch-icon.png">
+<link rel="manifest" href="../../../login-assets/site.webmanifest">
+<meta name="msapplication-config" content="../../../login-assets/browserconfig.xml">
+</head>
+<body>
+
+<header class="header">
+  <div class="gp-corner">
+    <a class="gp-corner-brand" href="../../products.html" aria-label="回到主頁">
+      <div class="gp-corner-badge">
+        <img src="../../../login-assets/icon-512x512.png" alt="GodzillaPaul Logo" width="42" height="42">
+      </div>
+      <div class="gp-corner-text">
+        <small>GODZILLAPAUL</small>
+        <strong>商品解方庫</strong>
+      </div>
+    </a>
+    <a class="gp-corner-back" href="../../products.html" aria-label="返回主頁">← <span>返回</span></a>
+  </div>
+  <div class="header-inner">
+    <h1>UOS<br><span>真鑫富變額壽險｜試算工具</span></h1>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- CARD 1 — 基本資料 -->
+  <div class="card" data-card="1">
+    <div class="card-title">
+      <div class="card-title-icon icon-blue" aria-hidden="true"></div>
+      被保險人與保費
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>生日（民國）</label>
+        <input type="text" id="bday" placeholder="690831" maxlength="8" value="690831" inputmode="numeric">
+        <span class="hint" id="age-hint">格式 YYYMMDD，例如 690831</span>
+      </div>
+      <div class="field">
+        <label>性別</label>
+        <select id="sex">
+          <option value="M">男</option>
+          <option value="F">女</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>躉繳保險費（元）</label>
+        <input type="number" id="premium" value="1000000" min="200000" step="10000">
+        <span class="hint" id="premium-hint">最低 20 萬，累計上限 6,000 萬</span>
+      </div>
+    </div>
+
+    <div class="form-grid" style="margin-top:14px">
+      <div class="field">
+        <label>型別</label>
+        <select id="ptype">
+          <option value="A">甲型（身故取高）</option>
+          <option value="B">乙型（保額＋帳戶價值）</option>
+        </select>
+        <span class="hint">投保年齡 0–80 歲</span>
+      </div>
+      <div class="field">
+        <label>假設報酬率（%）</label>
+        <input type="number" id="ror" value="3" min="-20" max="20" step="0.5">
+        <span class="hint">另列 2%、0%、負報酬</span>
+      </div>
+      <div class="field">
+        <label>自動調整保額 VU15</label>
+        <select id="vu15">
+          <option value="0">否</option>
+          <option value="1">是</option>
+        </select>
+        <span class="hint">31～91 歲級距自動調降</span>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-top:22px"></div>
+    <div class="sa-grid">
+      <div>
+        <div class="field">
+          <label>基本保額（元）</label>
+          <input type="number" id="sa" step="1" value="">
+          <span class="hint">留空 = 自動帶入最低基本保額</span>
+        </div>
+        <div class="sa-badge" id="sa-badge">最低基本保額</div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-label">基本保額區間</div>
+        <div class="info-range" id="sa-range-vals">—</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:5px;font-weight:600" id="sa-range-note"></div>
+      </div>
+    </div>
+
+    <div class="form-grid-2" style="margin-top:14px">
+      <div class="field">
+        <label>新臺幣貨幣帳戶 NTD01（%）</label>
+        <input type="number" id="cash-ratio" value="5" min="5" max="100" step="1" inputmode="numeric">
+        <span class="hint">扣保險成本用，最低 5%；其餘放配息標的</span>
+      </div>
+      <div class="field">
+        <label>貨幣帳戶宣告利率（%）</label>
+        <input type="number" id="cash-rate" value="0.635" min="0" max="10" step="0.005">
+        <span class="hint">115/12 NTD01：0.635%</span>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="calc-btn" type="button">
+      <span class="btn-text">開始試算</span>
+      <span class="btn-loading" style="display:none">
+        <span class="btn-dot"></span><span class="btn-dot"></span><span class="btn-dot"></span>
+      </span>
+    </button>
+    <div class="err-msg" id="errmsg"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="summary" style="display:none">
+    <div class="card result-card" data-card="r1">
+      <div class="card-title">
+        <div class="card-title-icon icon-teal" aria-hidden="true"></div>
+        保單基本資訊
+      </div>
+      <div class="metrics-grid" id="info-cards"></div>
+
+      <div class="subsection-label">投保當年度費用及用於投資之保費金額</div>
+      <div class="tbl-wrap">
+        <table class="scn-summary">
+          <thead><tr><th>假設投資報酬率</th><th>當年度保費 (A)</th><th>當年度費用 (B)</th><th>用於投資 (A)−(B)</th></tr></thead>
+          <tbody id="first-year-body"></tbody>
+        </table>
+      </div>
+      <div class="uos-note"><p>‧當年度費用 = 保費費用＋第 1 年保險成本。</p></div>
+    </div>
+
+    <div class="card result-card" data-card="rc">
+      <div class="card-title">
+        <div class="card-title-icon icon-blue" aria-hidden="true"></div>
+        新臺幣貨幣帳戶扣保險成本試算
+      </div>
+      <div class="cash-lead" id="cash-lead"></div>
+
+      <div class="subsection-label">可支付保險成本年數（配置比例 × 報酬率）</div>
+      <div class="tbl-wrap">
+        <table class="cash-table">
+          <thead id="cash-ratio-head"></thead>
+          <tbody id="cash-ratio-body"></tbody>
+        </table>
+      </div>
+
+      <div class="subsection-label">逐年明細</div>
+      <div class="scn-tabs" id="cash-tabs"></div>
+      <div class="tbl-wrap">
+        <table class="cash-table">
+          <thead><tr><th>年度（年齡）</th><th>保險成本</th><th>貨幣帳戶支付</th><th>配息標的支付</th><th>貨幣帳戶餘額</th></tr></thead>
+          <tbody id="cash-detail-body"></tbody>
+        </table>
+      </div>
+      <div class="uos-note">
+        <p>‧保險成本先扣貨幣帳戶，不足再扣配息標的（條款第十一條）；首月成本自投入金額扣除。</p>
+        <p>‧貨幣帳戶依宣告利率按月複利估算；配息標的依情境報酬率成長，配息全領出時請看 0% 或負報酬。</p>
+      </div>
+    </div>
+
+    <div class="card result-card" data-card="r2">
+      <div class="card-title">
+        <div class="card-title-icon icon-teal" aria-hidden="true"></div>
+        投保利益表
+      </div>
+      <div class="scn-tabs" id="scn-tabs"></div>
+
+      <div id="vu15-box" class="vu15-box" style="display:none">
+        <div class="subsection-label">VU15 保額調整計算（目前情境）</div>
+        <div class="vu15-rule" id="vu15-rule"></div>
+        <div class="tbl-wrap">
+          <table class="vu15-table">
+            <thead><tr><th>調整年齡</th><th>計算（乘數 × 帳戶價值）</th><th>原保額</th><th>新保額</th></tr></thead>
+            <tbody id="vu15-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead id="tbl-head"></thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+      <div class="uos-note">
+        <p>‧依建議書 UOS V1.0-1151211 計算，未含全委提解、部分提領、健康折扣；躉繳、不可增額。</p>
+        <p>‧解約金已扣解約費用（第 1 年 2%、第 2 年 1%）；未滿 15 足歲身故改給喪葬費用保險金。報酬率僅供參考。</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script src="js/uos-engine.js?v=20261221d"></script>
+<script src="js/app.js?v=20261221d"></script>
+<script src="js/animate.js"></script>
+</body>
+</html>

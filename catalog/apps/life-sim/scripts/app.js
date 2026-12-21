@@ -1457,7 +1457,7 @@ function s6RetCalc(which) {
         html += row('方案二｜月配息所需本金（7%）', `${fmt(D.capDist)} 元`, 'blue')
             + row('方案二｜保單月存', `${fmt(D.policyMonthly)} 元 / 月`, 'blue')
             + row('退休時預估解約金', `${fmt(D.svR)} 元`, 'green');
-        if (D.reached === false) html += row('提醒', '依條款第十一條保費存入有上限，仍不足目標', 'red');
+        if (D.reached === false) html += row('提醒', '月存已達試算上限仍不足目標', 'red');
     }
     html += `<div style="font-size:12px;color:#7a90b8;margin-top:8px;">假設投報率 ${RS.assumedReturn ?? 6}%｜平均餘命 ${RS.lifeExpectancy || 85} 歲（可於完整退休規劃調整）</div>`;
     html += mortgageReminderHTML(exp?.retirement, retire);
@@ -1611,7 +1611,7 @@ function retInputHTML() {
         <div class="ret-field"><label>月超額保費</label><div class="ret-ro">${retFmt(D.monthlyExtra)}</div></div>
         <div class="ret-field"><label>基本保額</label><div class="ret-ro">${retFmt(D.sa)}</div></div>
       </div>
-      ${D.reached===false?'<div style="font-size:12px;color:#e85d4a;margin-top:8px;">※ 依條款第十一條保費存入有上限，以可存入的最高月存試算仍不足目標，請延後退休、提高投報率或增加已準備退休金</div>':''}${D.saRaised?'<div style="font-size:12px;color:#6b7280;margin-top:8px;">※ 依條款第十一條，保額已調高至繳費期間保費都能繳入的最低保額</div>':''}
+      ${D.reached===false?'<div style="font-size:12px;color:#e85d4a;margin-top:8px;">※ 月存已達試算上限仍不足目標，請調整退休年齡或投報率</div>':''}${D.saRaised?'<div style="font-size:12px;color:#6b7280;margin-top:8px;">※ 依條款第十一條，保額已調高至繳費期間保費都能繳入的最低保額</div>':''}
       <div style="background:#f0f7ff;border:1px solid #c0d8ff;border-radius:12px;padding:12px 16px;font-size:13px;color:#17305e;margin-top:10px;">
         <b>每月總存入：</b>${retFmt(Math.round(D.policyMonthly))} 元 → 退休時預估解約金 <b style="color:#1a8f5a;">${retFmt(D.svR)}</b> 元
       </div>
@@ -1754,7 +1754,7 @@ function retReportHTML() {
     <div style="display:flex;gap:16px;margin-bottom:16px;">
       <div style="flex:0 0 65%;background:linear-gradient(to bottom right,#eff6ff,#f8faff);border-radius:16px;padding:20px;border:1px solid #bfdbfe;">
         <div style="font-size:15px;font-weight:900;color:#1e3a5f;margin-bottom:4px;">退休規劃方案明細</div>
-        <div style="font-size:11px;color:#6b7280;margin-bottom:12px;">年目標保費 ${retFmt(D.annualTarget)} ｜月超額保費 ${retFmt(D.monthlyExtra)} ｜壽險保額 ${D.saWan}萬（${D.ptype === 'B' ? '乙型' : '甲型'}） ｜假設投報率 ${RS.assumedReturn}%</div>
+        <div style="font-size:11px;color:#6b7280;margin-bottom:12px;">年目標保費 ${retFmt(D.annualTarget)} ｜月超額保費 ${retFmt(D.monthlyExtra)} ｜壽險保額 ${D.saWan}萬 ｜假設投報率 ${RS.assumedReturn}%</div>
         <table>
           <thead><tr><th>年度</th><th>年齡</th><th>累計投入</th><th>帳戶價值</th><th>解約金</th><th>身故保障</th></tr></thead>
           <tbody>${tableRows}</tbody>

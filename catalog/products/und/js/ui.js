@@ -220,7 +220,6 @@ function calc() {
       return;
     }
 
-    resultsActive = true;
     renderResults(result);
   }, 320);
 }
@@ -248,11 +247,7 @@ function yearRanges(list) {
   return out.join('、');
 }
 
-function renderResults(result, opts) {
-  renderResultsInner(result, opts || {});
-}
-
-function renderResultsInner({ rows, iAge, child, minSA, maxSA, SA, target, highDisc, firstDisc, renewDisc, rorPct, lo_, hi_, avg_, stages, singleEvents, skippedYears, payLimitLabel, lapsed }, opts) {
+function renderResults({ rows, iAge, child, minSA, maxSA, SA, target, highDisc, firstDisc, renewDisc, rorPct, lo_, hi_, avg_, stages, singleEvents, skippedYears, payLimitLabel, lapsed }) {
   const singleSummary = singleEvents.map(e => `第${e.yr}年 ${fmt(e.amt)}（${pct(getSingleFeeRate(e.amt))}）`);
   const lastRow = rows[rows.length - 1];
   document.getElementById('info-cards').innerHTML = `
@@ -315,37 +310,11 @@ function renderResultsInner({ rows, iAge, child, minSA, maxSA, SA, target, highD
   // Show summary
   const summary = document.getElementById('summary');
   summary.style.display = 'block';
-  if (!opts.silent) summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   // Trigger animations (handled by animate.js)
   animateResults();
 }
-
-// 已經試算過時，改了生日、性別、月存、繳費期間等條件，下方結果自動重算，避免看到舊的數字
-let autoRecalcTimer = null;
-let resultsActive = false;   // 按過「試算」且成功後才自動重算
-function autoRecalcIfShown(e) {
-  const summary = document.getElementById('summary');
-  if (!summary || !resultsActive) return;
-  const t = e && e.target;
-  if (!t || !t.closest || t.closest('#summary') || t.closest('#calc-btn')) return;
-  if (e.type === 'click' && !t.closest('.pay-chip, .pay-mode-btn')) return;
-  clearTimeout(autoRecalcTimer);
-  autoRecalcTimer = setTimeout(() => {
-    const errEl = document.getElementById('errmsg');
-    const result = runCalc();
-    if (result.error) {
-      errEl.textContent = result.error;
-      errEl.style.display = 'block';
-      summary.style.display = 'none';   // 條件不完整時先收起舊結果，不顯示過期數字
-      return;
-    }
-    errEl.style.display = 'none';
-    errEl.textContent = '';
-    renderResults(result, { silent: true });
-  }, 500);
-}
-['input', 'change', 'click'].forEach(type => document.addEventListener(type, autoRecalcIfShown));
 
 // Init
 if (document.readyState === 'loading') {

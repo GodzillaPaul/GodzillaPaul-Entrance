@@ -314,6 +314,7 @@ body { background: var(--bg); }
 .card-pfk  { --c: #8851b6; --soft: rgba(136,81,182,.18); }
 .card-pfj  { --c: #b14f78; --soft: rgba(177,79,120,.18); }
 .card-und  { --c: #d4961a; --soft: rgba(212,150,26,.18); }
+.card-uos  { --c: #1f7fa8; --soft: rgba(31,127,168,.18); }
 .card-clz  { --c: #1a6ea0; --soft: rgba(26,110,160,.18); }
 .card-clx  { --c: #b83365; --soft: rgba(184,51,101,.18); }
 .card-pfn      { --c: #c0392b; --soft: rgba(192,57,43,.18); }

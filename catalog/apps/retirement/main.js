@@ -82,9 +82,7 @@ function compute(S) {
     monthlySaving: ac.ms, monthlyExtra: ac.me, annualTarget: ac.at,
     saWan: ac.sw, sa: ac.si, opt: ac.res, ri, svR, units, monthDist,
     policyAnnual, policyMonthly, expW, needW, capW, distRate, distNav,
-    reached: ac.reached, saRaised: ac.saRaised, ptype: ac.ptype,
-    gapW: ac.reached === false ? Math.max(0, Math.round((capDist - svR) / 10000)) : 0,
-    svW: Math.round(svR / 10000)
+    reached: ac.reached, saRaised: ac.saRaised, ptype: ac.ptype
   };
 }
 
@@ -330,9 +328,9 @@ function renderInputPage(S, onStateChange, onGenerate) {
             <div class="gp-result-card"><small>需準備退休資金</small><strong>${fmt(Math.round(D.capDist))}</strong></div>
             <div class="gp-result-card"><small>月存金額</small><strong>${fmt(D.monthlySaving)}${D.monthlySaving >= MAX_MS ? '<span style="font-size:11px;color:#fbbf24;margin-left:5px">上限</span>' : ''}</strong></div>
             <div class="gp-result-card"><small>月超額保費</small><strong>${fmt(D.monthlyExtra)}</strong></div>
-            <div class="gp-result-card"><small>壽險保額（${D.ptype === 'B' ? '乙型' : '甲型'}）</small><strong>${D.saWan}萬</strong></div>
+            <div class="gp-result-card"><small>壽險保額</small><strong>${D.saWan}萬</strong></div>
           </div>
-          ${D.reached === false ? `<div style="font-size:11px;color:#fbbf24;margin-top:6px">※ 依條款第十一條，每月最多可存入 ${fmt(Math.round(D.policyMonthly))} 元，退休時預估約 ${D.svW} 萬，距目標尚差 ${D.gapW} 萬；可延後退休、提高投報率或增加已準備退休金</div>` : ''}${D.saRaised ? '<div style="font-size:11px;opacity:.75;margin-top:6px">※ 依條款第十一條，保額已調高至繳費期間保費都能繳入的最低保額</div>' : ''}
+          ${D.reached === false ? '<div style="font-size:11px;color:#fbbf24;margin-top:6px">※ 月存已達試算上限仍不足目標，請調整退休年齡或投報率</div>' : ''}${D.saRaised ? '<div style="font-size:11px;opacity:.75;margin-top:6px">※ 依條款第十一條，保額已調高至繳費期間保費都能繳入的最低保額</div>' : ''}
 
           <div class="gp-action">
             <button id="btnGenerate" class="gp-btn primary" type="button">產生報告 →</button>
@@ -347,11 +345,7 @@ function renderInputPage(S, onStateChange, onGenerate) {
       </main>
     </div>`,
     bind() {
-      const update = (key, value) => {
-        if (typeof value === 'number' && !Number.isFinite(value)) { onStateChange(); return; }
-        S[key] = value; onStateChange();
-      };
-      const num = v => (String(v).trim() === '' ? NaN : +v);
+      const update = (key, value) => { S[key] = value; onStateChange(); };
       document.getElementById('photoBox').onclick = () => document.getElementById('photoInput').click();
       document.getElementById('changePhoto').onclick = () => document.getElementById('photoInput').click();
       const rm = document.getElementById('removePhoto');
@@ -365,13 +359,13 @@ function renderInputPage(S, onStateChange, onGenerate) {
       };
       document.getElementById('iName').onchange = e => update('clientName', e.target.value);
       document.getElementById('iGender').onchange = e => update('gender', e.target.value);
-      document.getElementById('iAge').onchange = e => update('currentAge', num(e.target.value));
-      document.getElementById('iRetire').onchange = e => update('retirementAge', num(e.target.value));
-      document.getElementById('iLife').onchange = e => update('lifeExpectancy', num(e.target.value));
-      document.getElementById('iExpense').onchange = e => update('monthlyExpense', num(e.target.value));
-      document.getElementById('iPrepared').onchange = e => update('preparedAmount', num(e.target.value));
+      document.getElementById('iAge').onchange = e => update('currentAge', +e.target.value);
+      document.getElementById('iRetire').onchange = e => update('retirementAge', +e.target.value);
+      document.getElementById('iLife').onchange = e => update('lifeExpectancy', +e.target.value);
+      document.getElementById('iExpense').onchange = e => update('monthlyExpense', +e.target.value);
+      document.getElementById('iPrepared').onchange = e => update('preparedAmount', +e.target.value);
       document.getElementById('iReturn').onchange = e => update('assumedReturn', clampReturn(e.target.value, S.assumedReturn));
-      document.getElementById('iBankRate').onchange = e => update('bankRate', num(e.target.value));
+      document.getElementById('iBankRate').onchange = e => update('bankRate', +e.target.value);
       document.getElementById('btnGenerate').onclick = onGenerate;
     }
   };
@@ -438,8 +432,7 @@ function renderReportPage(S, onBack, onPdfClick, onImgClick) {
                 <div class="metric"><span>目標資金</span><strong class="big-blue">約 ${D.capW}萬</strong></div>
                 <div class="metric"><span>假設投報率</span><strong>${S.assumedReturn}%</strong></div>
                 <div class="metric"><span>每年需存</span><strong>${fmt(D.policyAnnual)}</strong></div>
-                <div class="metric" style="border-bottom:0"><span style="font-weight:900">${D.reached === false ? '每月最多可存' : '每月只需存'}</span><strong class="big-blue" style="font-size:22px!important">${fmt(Math.round(D.policyMonthly))}</strong></div>
-                ${D.reached === false ? `<div style="font-size:11px;color:#B45309;line-height:1.5;margin-top:6px">※ 依條款第十一條，保費存入有上限；退休時預估約 ${D.svW} 萬，距目標尚差 ${D.gapW} 萬</div>` : ''}
+                <div class="metric" style="border-bottom:0"><span style="font-weight:900">每月只需存</span><strong class="big-blue" style="font-size:22px!important">${fmt(Math.round(D.policyMonthly))}</strong></div>
                 <div style="margin-top:12px;padding:10px;background:linear-gradient(135deg,#EEF2F9,#E8EFF7);border-radius:12px;border:1px solid rgba(26,48,84,.12)">
                   <div style="display:flex;flex-wrap:wrap;gap:6px">
                     <span style="font-size:10.5px;padding:3px 9px;border-radius:999px;background:rgba(26,48,84,.10);color:#1A3054;font-weight:950">✓ 複利自動滾存</span>
@@ -455,7 +448,7 @@ function renderReportPage(S, onBack, onPdfClick, onImgClick) {
             <div class="detail-box">
               <h2>退休財務累積明細</h2>
               <div class="content">
-                <div class="disclaimer" style="margin-top:0;margin-bottom:10px">年目標保費 ${fmt(D.annualTarget)}｜月超額保費 ${fmt(D.monthlyExtra)}｜壽險保額 ${D.saWan}萬（${D.ptype === 'B' ? '乙型' : '甲型'}）｜假設投報率 ${S.assumedReturn}%</div>
+                <div class="disclaimer" style="margin-top:0;margin-bottom:10px">年目標保費 ${fmt(D.annualTarget)}｜月超額保費 ${fmt(D.monthlyExtra)}｜壽險保額 ${D.saWan}萬｜假設投報率 ${S.assumedReturn}%</div>
                 <div class="table-wrap"><table class="clean-table"><thead><tr><th>年度</th><th>年齡</th><th>累計投入</th><th>帳戶價值</th><th>解約金</th><th>身故保障</th></tr></thead><tbody>${tableRows}</tbody></table></div>
               </div>
             </div>
@@ -477,9 +470,8 @@ function renderReportPage(S, onBack, onPdfClick, onImgClick) {
                   <strong style="font-size:19px;display:block;margin-top:5px">${fmt(Math.round(D.monthDist * 12))}</strong>
                 </div>
                 <div class="cash-card" style="text-align:center;padding:13px 12px;background:linear-gradient(135deg,#FFF7ED,#FFFBF5);border:1.5px solid #FED7AA;">
-                  ${D.reached === false ? `<small style="font-size:10.5px;letter-spacing:.05em;color:#92400E;font-weight:950">距退休目標 尚差</small>
-                  <strong style="font-size:22px;display:block;margin-top:4px;color:#C2410C;letter-spacing:-.04em">${D.gapW}<span style="font-size:13px;font-weight:700;margin-left:3px">萬</span></strong>` : `<small style="font-size:10.5px;letter-spacing:.05em;color:#92400E;font-weight:950">比銀行方案 每月少存</small>
-                  <strong style="font-size:22px;display:block;margin-top:4px;color:#C2410C;letter-spacing:-.04em">${fmt(Math.round(D.selfMonthly - D.policyMonthly))}<span style="font-size:13px;font-weight:700;margin-left:3px">元／月</span></strong>`}
+                  <small style="font-size:10.5px;letter-spacing:.05em;color:#92400E;font-weight:950">比銀行方案 每月少存</small>
+                  <strong style="font-size:22px;display:block;margin-top:4px;color:#C2410C;letter-spacing:-.04em">${fmt(Math.round(D.selfMonthly - D.policyMonthly))}<span style="font-size:13px;font-weight:700;margin-left:3px">元／月</span></strong>
                 </div>
                 ${renderGrowthChart(D)}
               </div>

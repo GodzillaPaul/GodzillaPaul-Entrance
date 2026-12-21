@@ -32,8 +32,92 @@
     document.addEventListener('visibilitychange', check);
   }
 
+  // ── V系列／UOS 商品切換（月配息計算機、資產加速器、房產現金流共用） ──
+  // V系列：扣保費費用後全數投入配息標的。
+  // UOS（真鑫富變額壽險，116/1/1 起）：扣保費費用後 5% 配置新臺幣貨幣帳戶（NTD01）扣保險成本，
+  //   95% 投入配息標的；此處只計算配息金額差異，保險成本細節請見 UOS 試算頁。
+  var PRODUCT_KEY = 'gp_monthly_product_mode';
+  var productModes = {
+    V: { key: 'V', label: 'V系列', fundRatio: 1, cashRatio: 0 },
+    UOS: { key: 'UOS', label: 'UOS', fundRatio: 0.95, cashRatio: 0.05 }
+  };
+  var toggles = [];
+
+  function getProductMode() {
+    try { var v = global.localStorage.getItem(PRODUCT_KEY); return productModes[v] ? v : 'V'; }
+    catch (e) { return 'V'; }
+  }
+
+  function productInfo(mode) { return productModes[mode || getProductMode()] || productModes.V; }
+
+  function injectToggleStyle() {
+    if (document.getElementById('gp-product-toggle-style')) return;
+    var st = document.createElement('style');
+    st.id = 'gp-product-toggle-style';
+    st.textContent =
+      '.gp-product-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(15,23,42,.06);border:1px solid rgba(15,23,42,.08)}' +
+      '.gp-product-toggle button{appearance:none;border:0;background:transparent;padding:7px 16px;border-radius:999px;font:inherit;font-size:13px;font-weight:800;color:#55657a;cursor:pointer;line-height:1.2}' +
+      '.gp-product-toggle button.on{background:#1f7fa8;color:#fff;box-shadow:0 4px 12px rgba(31,127,168,.28)}' +
+      '.gp-product-note{font-size:12px;line-height:1.6;color:#55657a;margin-top:6px}' +
+      '.gp-product-note b{color:#1f7fa8}';
+    document.head.appendChild(st);
+  }
+
+  function paintToggle(t) {
+    var mode = getProductMode();
+    Array.prototype.forEach.call(t.el.querySelectorAll('button'), function (b) {
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function setProductMode(mode) {
+    if (!productModes[mode]) return;
+    try { global.localStorage.setItem(PRODUCT_KEY, mode); } catch (e) {}
+    toggles.forEach(function (t) { paintToggle(t); t.onChange(mode); });
+  }
+
+  // 在 el 內放入「V系列／UOS」切換按鈕；切換時呼叫 onChange(mode)。選擇會記住並在三個工具間共用。
+  function mountProductToggle(el, onChange) {
+    if (!el) return;
+    injectToggleStyle();
+    el.innerHTML = '<div class="gp-product-toggle" role="group" aria-label="商品">' +
+      Object.keys(productModes).map(function (k) {
+        return '<button type="button" data-mode="' + k + '">' + productModes[k].label + '</button>';
+      }).join('') + '</div>';
+    var t = { el: el, onChange: onChange || function () {} };
+    toggles.push(t);
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-mode]');
+      if (b) setProductMode(b.getAttribute('data-mode'));
+    });
+    paintToggle(t);
+  }
+
+  global.addEventListener('storage', function (e) {
+    if (e.key !== PRODUCT_KEY) return;
+    toggles.forEach(function (t) { paintToggle(t); t.onChange(getProductMode()); });
+  });
+
+  // UOS 與 V系列 的配息差異說明（monthlyV：V系列 每月配息）
+  function productNote(monthlyV, mode) {
+    var info = productInfo(mode);
+    if (info.key !== 'UOS' || !isFinite(monthlyV)) return '';
+    var diff = monthlyV * info.cashRatio;
+    return 'UOS：扣保費費用後 <b>' + Math.round(info.cashRatio * 100) + '%</b> 放新臺幣貨幣帳戶扣保險成本，' +
+      Math.round(info.fundRatio * 100) + '% 買配息標的；每月配息比 V系列少 <b>NT$ ' +
+      Math.round(diff).toLocaleString('zh-TW') + '</b>。';
+  }
+
   global.GP_MONTHLY_DIVIDEND = Object.freeze({
-    version: '2026-12-17',
+    productModes: productModes,
+    getProductMode: getProductMode,
+    setProductMode: setProductMode,
+    productInfo: productInfo,
+    mountProductToggle: mountProductToggle,
+    productNote: productNote,
+    version: '2026-12-21',
     googleSheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlWEVTc0tmVbJfFWoKfOIIjmFDeiBKCqQGtgflSfV280ul1EjXP-1UexQORI1dUt0cZsIQnKoQmJgp/pub?gid=971675466&single=true&output=csv',
     fundMarketApi: '/.netlify/functions/fund-market',
     officialCodes: funds.map(function (fund) { return fund.code; }),

@@ -53,9 +53,26 @@
   function fundFx(fund,fxId){if(!fund||fund.currency==='TWD')return 1;if(fund.currency==='AUD')return market.audRate;return Math.max(num(fxId)||market.fxRate,1)}
   function estimateDividend(amountWan,fundId,fxId){
     var amount=amountWan*10000, fund=getFund(fundId), fx=fundFx(fund,fxId), fee=amount*investFeeRate(amount), net=amount-fee;
-    if(!fund||amount<=0||!isFinite(fund.nav)||fund.nav<=0)return {monthly:0,annualYield:0,fund:null,fee:fee,net:net};
-    var monthly=fund.currency==='TWD'?(net/fund.nav)*fund.rate:((net/fx)/fund.nav)*fund.rate*fx;
-    return {monthly:monthly,annualYield:amount>0?monthly*12/amount*100:0,fund:fund,fee:fee,net:net};
+    // V系列／UOS：UOS 扣費後 5% 放新臺幣貨幣帳戶扣保險成本，只有 95% 買配息標的
+    var product=MONTHLY_FUND_SOURCE.productInfo(), fundNet=net*product.fundRatio;
+    if(!fund||amount<=0||!isFinite(fund.nav)||fund.nav<=0)return {monthly:0,annualYield:0,fund:null,fee:fee,net:net,product:product.key};
+    var monthly=fund.currency==='TWD'?(fundNet/fund.nav)*fund.rate:((fundNet/fx)/fund.nav)*fund.rate*fx;
+    return {monthly:monthly,monthlyV:monthly/product.fundRatio,annualYield:amount>0?monthly*12/amount*100:0,fund:fund,fee:fee,net:net,product:product.key};
+  }
+  // 每個月配息標的欄位下方放「V系列／UOS」切換；四個工具共用同一個選擇
+  function mountProductSlots(){
+    var slots=document.querySelectorAll('[data-product-slot]');
+    Array.prototype.forEach.call(slots,function(el){
+      el.innerHTML='<div class="product-toggle"></div><div class="gp-product-note"></div>';
+      MONTHLY_FUND_SOURCE.mountProductToggle(el.querySelector('.product-toggle'),function(){refreshProductNotes();calcAll();});
+    });
+    refreshProductNotes();
+  }
+  function refreshProductNotes(){
+    var info=MONTHLY_FUND_SOURCE.productInfo();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-product-slot] .gp-product-note'),function(n){
+      n.innerHTML=info.key==='UOS'?'UOS：扣費後 <b>'+Math.round(info.cashRatio*100)+'%</b> 放新臺幣貨幣帳戶扣保險成本，月配息為 V系列 的 <b>'+Math.round(info.fundRatio*100)+'%</b>。':'';
+    });
   }
   function fundGrossYield(fund){
     if(!fund||!isFinite(fund.nav)||fund.nav<=0||!isFinite(fund.rate))return NaN;
@@ -1087,7 +1104,7 @@
 
     html+=sectionTitle('03','執行順序','');
     html+='<div class="proposal-steps"><div><span>1</span><b>確認融資</b><p>確認核貸金額、利率、年期及每月自付額。</p></div><div><span>2</span><b>確認保單</b><p>'+esc(qTool==='PF65'?'核對保費、減額繳清結果及第2年保費來源。':'核對兩年保費及第2年保費來源。')+'</p></div><div><span>3</span><b>定期追蹤</b><p>更新基金資料，核對房貸餘額、解約金及借款成本。</p></div></div>';
-    html+='<div class="proposal-data-note"><b>資料與計算依據</b><p>'+esc((fund.name||'配息基金')+'｜淨值 '+fund.nav+'（'+(fund.navDate||'日期未提供')+'）｜每單位提解 '+fund.rate+'（'+(fund.rateDate||'日期未提供')+'）。')+'</p><p>'+esc('保單採最可能紅利情境。')+'</p><p>配息先扣投入費用，未計工具生存金。結清條件為解約金 ≥ 房貸餘額；累積配息已扣借款月息，未用於提前還款。金額為新臺幣，基金數值依其幣別。</p></div>';
+    html+='<div class="proposal-data-note"><b>資料與計算依據</b><p>'+esc((fund.name||'配息基金')+'｜淨值 '+fund.nav+'（'+(fund.navDate||'日期未提供')+'）｜每單位提解 '+fund.rate+'（'+(fund.rateDate||'日期未提供')+'）'+(MONTHLY_FUND_SOURCE.productInfo().key==='UOS'?'｜商品 UOS：扣費後 5% 配置新臺幣貨幣帳戶扣保險成本，95% 投入配息標的':'｜商品 V系列')+'。')+'</p><p>'+esc('保單採最可能紅利情境。')+'</p><p>配息先扣投入費用，未計工具生存金。結清條件為解約金 ≥ 房貸餘額；累積配息已扣借款月息，未用於提前還款。金額為新臺幣，基金數值依其幣別。</p></div>';
     html+=folio('方案比較與條件')+'</section>';
     function appendix(p,title,tag){
       var id=p.kind==='p1'?'q-p1-report':'q-p2-report',pages='';
@@ -1167,6 +1184,6 @@
   var qc=$('q-copy-summary'); if(qc){qc.onclick=function(){var t=function(id){return (($(id)||{}).textContent||'').trim()}; copyToClipboard('房產月收引擎【快速試算】\n可增貸金額：'+t('q-result-total-loan')+'\n增貸月付：'+t('q-result-total-pay')+'\n方案一 每月淨現金流：'+t('q-p1-netflow')+'\n  '+t('q-p1-conclusion')+'\n方案二 每月淨現金流：'+t('q-p2-netflow')+'\n  '+t('q-p2-conclusion')+'\n判讀：'+t('q-payoff-copy'))}}
   var qt=$('q-copy-table'); if(qt){qt.onclick=function(){copyToClipboard('房產月收引擎【快速試算年度表】\n'+(($('q-table-title')||{}).textContent||'')+'\n'+(($('q-table-summary')||{}).textContent||''))}}
 
-  populateFundSelects(); syncFxFields(); updateDividendNotes();
+  populateFundSelects(); syncFxFields(); updateDividendNotes(); mountProductSlots();
   toggleMethods(); calcAll(); refreshMarket(); MONTHLY_FUND_SOURCE.startMarketRefresh(refreshMarket);
 })();

@@ -67,3 +67,10 @@ Netlify Identity 需要 HTTPS 與已啟用的 Netlify 專案。一般本機伺�
 - 未納入：全委帳戶月提解、部分提領、健康管理保險成本折扣。
 - 2026-12-17 已用 Excel 對帳 7 組條件（甲／乙型、男／女、兒童、65 歲以上、四種保費級距）× 四種報酬率，共 1,578 個保單年度全部一致。
 - 費率表（保險成本、保額倍數）取自建議書 COI／DATA 工作表；建議書改版時請重新抽表並對帳。
+
+## V系列／UOS 商品切換（月配息計算機、資產加速器、房產現金流）
+
+- 三個工具選月配息標的的地方，都有「V系列｜UOS」按鈕。選擇存在瀏覽器（localStorage `gp_monthly_product_mode`），三個工具共用，預設為 V系列。
+- V系列：扣保費費用後全數投入配息標的（原算法）。
+- UOS：扣保費費用後 5% 配置新臺幣貨幣帳戶（扣保險成本），95% 投入配息標的，所以月配息是 V系列的 95%。這裡只顯示配息金額差異；保險成本細節在 UOS 試算頁。
+- 共用邏輯在 `catalog/apps/shared/monthly-dividend-funds.js`（`productModes`、`mountProductToggle`、`productNote`）。若 UOS 配置比例要調整，改 `productModes.UOS` 即可三個工具同步。

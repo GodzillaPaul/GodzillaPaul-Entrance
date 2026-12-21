@@ -1995,6 +1995,7 @@ td.neg { color: #b85a3f; }
               <button type="button" class="auto-status" id="autoStatus" onclick="updateFromGoogleSheet()" title="點此重新抓取最新淨值">準備自動更新…</button>
             </div>
             <select id="fundSelect" onchange="onFundSelectChange()"></select>
+            <div id="productToggle" style="margin-top:10px"></div>
           </div>
 
           <div class="product-section">
@@ -2035,6 +2036,7 @@ td.neg { color: #b85a3f; }
             <div class="preview-row"><span class="k">預估年化配息</span><span class="v" id="p2-yield">—</span></div>
             <div class="preview-row"><span class="k">信貸月還款</span><span class="v" id="p2-pmt">—</span></div>
             <div class="preview-row"><span class="k">投入 UND（每月）</span><span class="v" id="p2-undIn">—</span></div>
+            <div class="gp-product-note" id="p2-productNote"></div>
           </div>
 
           <div class="err-msg" id="p2-err"></div>
@@ -2137,6 +2139,7 @@ td.neg { color: #b85a3f; }
               <div class="r-row"><span class="k">投入金額</span><span class="v" id="r-lev-principal">—</span></div>
               <div class="r-row"><span class="k">扣手續費後</span><span class="v" id="r-lev-netInvest">—</span></div>
               <div class="r-row"><span class="k">預估年化配息</span><span class="v pos" id="r-lev-yield">—</span></div>
+              <div class="gp-product-note" id="r-lev-productNote"></div>
             </div>
           </details>
 
@@ -2180,7 +2183,7 @@ td.neg { color: #b85a3f; }
 
 </div>
 
-<script src="../shared/monthly-dividend-funds.js?v=20261217"></script>
+<script src="../shared/monthly-dividend-funds.js?v=20261221"></script>
 <script>
 /* ================================================================
    UND 計算引擎（保額倍數對齊 UND-main-excel-fixed 4）
@@ -2297,17 +2300,21 @@ function calcVDividend(principalTwd, fund, nav, fx) {
   const fr = vFeeRate(principalTwd);
   const fee = principalTwd * fr;
   const netTwd = principalTwd - fee;
+  // V系列／UOS：UOS 扣費後 5% 放新臺幣貨幣帳戶扣保險成本，只有 95% 買配息標的
+  const product = MONTHLY_FUND_SOURCE.productInfo();
+  const fundTwd = netTwd * product.fundRatio;
   let units, monthlyTwd, netUsd;
   if (fund.currency === 'TWD') {
-    units = netTwd / nav;
+    units = fundTwd / nav;
     monthlyTwd = units * fund.rate;
     netUsd = null;
   } else {
-    netUsd = netTwd / fx;
+    netUsd = fundTwd / fx;
     units = netUsd / nav;
     monthlyTwd = units * fund.rate * fx;
   }
-  return { feeRate: fr, fee, netTwd, netUsd, units, monthlyTwd, annualYield: monthlyTwd * 12 / principalTwd * 100 };
+  return { feeRate: fr, fee, netTwd, fundTwd, netUsd, units, monthlyTwd, product: product.key,
+    monthlyV: monthlyTwd / product.fundRatio, annualYield: monthlyTwd * 12 / principalTwd * 100 };
 }
 
 /* ================================================================
@@ -2703,6 +2710,7 @@ function updateInputs() {
     ['p2-principal','p2-fee','p2-vdiv','p2-yield','p2-pmt','p2-undIn'].forEach(id => {
       document.getElementById(id).textContent = '—';
     });
+    document.getElementById('p2-productNote').innerHTML = '';
     return;
   }
   const vDiv = round100(vCalc.monthlyTwd);
@@ -2715,6 +2723,7 @@ function updateInputs() {
   document.getElementById('p2-yield').textContent = fmtPct(vCalc.annualYield);
   document.getElementById('p2-pmt').textContent = fmt(pmt) + ' 元';
   document.getElementById('p2-undIn').textContent = (undIn >= 0 ? fmt(undIn) : '—') + ' 元';
+  document.getElementById('p2-productNote').innerHTML = MONTHLY_FUND_SOURCE.productNote(vCalc.monthlyV, vCalc.product);
 
   const err = document.getElementById('p2-err');
   if (undIn < 2000 && target > 0) {
@@ -2778,6 +2787,7 @@ function renderResults(inputs, r) {
   document.getElementById('r-lev-netInvest').textContent =
     `${fmtYuan(lev.vNetInvest)}（手續費 ${(lev.vCalc.feeRate*100).toFixed(0)}%）`;
   document.getElementById('r-lev-yield').textContent = fmtPct(lev.vCalc.annualYield);
+  document.getElementById('r-lev-productNote').innerHTML = MONTHLY_FUND_SOURCE.productNote(lev.vCalc.monthlyV, lev.vCalc.product);
 
   /* 累積期 */
   document.getElementById('r-lev-save').textContent = fmtYuan(lev.monthlySave);
@@ -2821,6 +2831,10 @@ function renderResults(inputs, r) {
 document.addEventListener('DOMContentLoaded', () => {
   renderFundSelect();
   applySelectedFund();
+  MONTHLY_FUND_SOURCE.mountProductToggle(document.getElementById('productToggle'), () => {
+    updateInputs();
+    if (document.getElementById('r-lev-vdiv').textContent !== '—') runCalc();
+  });
   updateInputs();
 
   /* 啟動時自動嘗試從 Google Sheet 抓最新淨值（背景進行） */

@@ -903,6 +903,8 @@ input::placeholder {
   .gp-bar-back span { display: none; }
 }
 
+.result-card .gp-product-note{color:rgba(255,255,255,.92);font-weight:600;margin-top:8px}
+.result-card .gp-product-note b{color:#fff}
 </style>
 <!-- GodzillaPaul favicon / app icons -->
 <link rel="icon" href="../../../login-assets/favicon.ico" sizes="any">
@@ -951,6 +953,7 @@ input::placeholder {
         <select id="fundSelect"></select>
 
       </div>
+      <div id="productToggle" style="margin-top:12px"></div>
     </div>
 
     <div class="step">
@@ -980,6 +983,7 @@ input::placeholder {
         <div class="result-label">預估每月配息</div>
         <div class="result-value" id="outTwd">NT$ 0</div>
         <div class="result-sub" id="outSub">輸入金額後即時產生結果</div>
+        <div class="gp-product-note" id="productNote"></div>
       </div>
 
       <div class="kpi-grid">
@@ -1015,7 +1019,9 @@ input::placeholder {
         <div class="detail-row"><span class="detail-label">手續費率</span><span class="detail-value" id="bFeeRate">—</span></div>
         <div class="detail-row"><span class="detail-label">手續費</span><span class="detail-value" id="bFee">—</span></div>
         <div class="detail-row"><span class="detail-label">實際投資金額（台幣）</span><span class="detail-value" id="bNet">—</span></div>
-        <div class="detail-row" id="bNetUsdRow"><span class="detail-label">實際投資金額（美金）</span><span class="detail-value" id="bNetUsd">—</span></div>
+        <div class="detail-row" id="bCashRow" style="display:none"><span class="detail-label">其中新臺幣貨幣帳戶（UOS 5%）</span><span class="detail-value" id="bCash">—</span></div>
+        <div class="detail-row" id="bFundRow" style="display:none"><span class="detail-label">投入配息標的（台幣）</span><span class="detail-value" id="bFundTwd">—</span></div>
+        <div class="detail-row" id="bNetUsdRow"><span class="detail-label">配息標的投資金額（美金）</span><span class="detail-value" id="bNetUsd">—</span></div>
         <div class="detail-row"><span class="detail-label">淨值</span><span class="detail-value" id="bNav">—</span></div>
         <div class="detail-row"><span class="detail-label">單位數</span><span class="detail-value" id="bUnits">—</span></div>
         <div class="detail-row"><span class="detail-label">每單位配息金額</span><span class="detail-value" id="bRate">—</span></div>
@@ -1038,7 +1044,7 @@ input::placeholder {
 </div>
 
 
-<script src="../shared/monthly-dividend-funds.js?v=20261217"></script>
+<script src="../shared/monthly-dividend-funds.js?v=20261221"></script>
 <script>
 // ===== 設定 =====
 const MONTHLY_FUND_SOURCE = window.GP_MONTHLY_DIVIDEND;
@@ -1342,6 +1348,7 @@ function calculate(options) {
     $("meterFill").style.width = "0%";
     $("annualYield").textContent = "—";
     $("annualIncome").textContent = "—";
+    $("productNote").innerHTML = "";
     resetDetails();
     return;
   }
@@ -1358,11 +1365,15 @@ function calculate(options) {
   const netTwd = principal - fee;
   const actualRatio = Math.max(0, Math.min(100, (netTwd / principal) * 100));
   const isTwd = fund.currency === "TWD";
+  // V系列／UOS：UOS 扣費後 5% 放新臺幣貨幣帳戶扣保險成本，只有 95% 買配息標的
+  const product = MONTHLY_FUND_SOURCE.productInfo();
+  const fundTwd = netTwd * product.fundRatio;
+  const cashTwd = netTwd - fundTwd;
 
   let units, monthlyTwd, monthlyUsd, netUsd;
 
   if (isTwd) {
-    units = netTwd / nav;
+    units = fundTwd / nav;
     monthlyTwd = units * Number(fund.rate);
     monthlyUsd = NaN;
     netUsd = NaN;
@@ -1370,7 +1381,7 @@ function calculate(options) {
     $("bNetUsdRow").style.display = "none";
     $("bFxRow").style.display = "none";
   } else {
-    netUsd = netTwd / Number(state.fxRate);
+    netUsd = fundTwd / Number(state.fxRate);
     units = netUsd / nav;
     monthlyUsd = units * Number(fund.rate);
     monthlyTwd = monthlyUsd * Number(state.fxRate);
@@ -1386,7 +1397,13 @@ function calculate(options) {
   const annualYield = principal > 0 ? (annualIncome / principal) * 100 : NaN;
   $("annualYield").textContent = isFinite(annualYield) ? annualYield.toFixed(2) + "%" : "—";
   $("annualIncome").textContent = "NT$ " + fmt0(annualIncome);
-  $("meterText").textContent = `${actualRatio.toFixed(0)}% 實際投入｜${(fr * 100).toFixed(0)}% 費用`;
+  $("meterText").textContent = `${actualRatio.toFixed(0)}% 實際投入｜${(fr * 100).toFixed(0)}% 費用` +
+    (product.cashRatio ? `｜其中 ${Math.round(product.cashRatio * 100)}% 貨幣帳戶` : "");
+  $("productNote").innerHTML = MONTHLY_FUND_SOURCE.productNote(monthlyTwd / product.fundRatio, product.key);
+  $("bCashRow").style.display = product.cashRatio ? "flex" : "none";
+  $("bFundRow").style.display = product.cashRatio ? "flex" : "none";
+  $("bCash").textContent = "NT$ " + fmt0(cashTwd);
+  $("bFundTwd").textContent = "NT$ " + fmt0(fundTwd);
   $("meterFill").style.width = actualRatio + "%";
 
   $("bPrincipal").textContent = "NT$ " + fmt0(principal);
@@ -1399,7 +1416,7 @@ function calculate(options) {
 }
 
 function resetDetails() {
-  ["bPrincipal","bFeeRate","bFee","bNet","bNetUsd","bNav","bUnits","bRate","bFx"].forEach(id => $(id).textContent = "—");
+  ["bPrincipal","bFeeRate","bFee","bNet","bCash","bFundTwd","bNetUsd","bNav","bUnits","bRate","bFx"].forEach(id => $(id).textContent = "—");
 }
 
 function toggleBreakdown() {
@@ -1740,6 +1757,7 @@ $("autoStatus").addEventListener("click", () => {
 // ===== 啟動 =====
 renderFundSelect();
 renderRate();
+MONTHLY_FUND_SOURCE.mountProductToggle($("productToggle"), () => calculate({ silent: true }));
 calculate({ silent: true });
 updateFromGoogleSheet();
 MONTHLY_FUND_SOURCE.startMarketRefresh(updateFromGoogleSheet);

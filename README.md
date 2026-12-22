@@ -34,7 +34,7 @@ package.json            Netlify Identity 伺服器驗證套件
 - 未登入者直接輸入 `/catalog/`、子頁、CSS、JS、JSON 或圖片網址，均會回到登入入口。
 - 五個工具已搬入 `/catalog/apps/`，包含現實人生、退休規劃、月配息、資產加速器、房產現金流。
 - 退休規劃已替換為 `retirement-planning-main-u-sa-fixed` 版本，返回連結指向正式 Netlify 會員目錄。
-- 商品解方庫已搬入 `/catalog/products/`，包含 PFW、PF566、PFA、PFJ、PFK、UND、CLZ、CLX、PFN。
+- 商品解方庫已搬入 `/catalog/products/`，包含 PFW、PF566、PFA、PFJ、PFK、UND、CIA、CIB、PFN。
 - PFW、PF566、PFA、PFJ、PFK、PFN 商品試算支援 A4 單頁 PDF 匯出；PDF 套件使用本地檔案，不依賴 CDN。
 - 馬上幸福與富邦錢包活動回饋已下架，相關回饋列已在商品頁隱藏。
 - 理賠案例庫的 12 組案例均已放在 `/catalog/claims/` 內；身故理賠、國外收據、產險與其他四個尚無內容的分類會明確標示「建置中」。
@@ -74,3 +74,11 @@ Netlify Identity 需要 HTTPS 與已啟用的 Netlify 專案。一般本機伺�
 - V系列：扣保費費用後全數投入配息標的（原算法）。
 - UOS：扣保費費用後 5% 配置新臺幣貨幣帳戶（扣保險成本），95% 投入配息標的，所以月配息是 V系列的 95%。這裡只顯示配息金額差異；保險成本細節在 UOS 試算頁。
 - 共用邏輯在 `catalog/apps/shared/monthly-dividend-funds.js`（`productModes`、`mountProductToggle`、`productNote`）。若 UOS 配置比例要調整，改 `productModes.UOS` 即可三個工具同步。
+
+## CIB／CIA 癌症險（取代 CLX／CLZ，115.10.23 起適用）
+
+- `catalog/products/clx/` 改為 `cib/`（女性・真馨守護），`clz/` 改為 `cia/`（男性・豪愛守護）；舊網址由 `netlify.toml` 轉到新頁。
+- 保費試算邏輯在 `cib/calc.js` 與 `cia/calc.js`，兩份內容相同，修改時要一起改。
+- 費率：10 年繳 0～65 歲、20 年繳 0～55 歲、30 年繳 0～45 歲；保額 50～500 萬；保障終身至 95 歲。
+- 折扣相加：繳費方式 1%＋健康管理 1%＝2%。健康管理折扣 18 歲起適用；未滿 18 歲投保者，最早從 19 歲那個保單年度開始。
+- 重度癌症第 2 年起給付「保額」與「年繳保險費總和 × 1.06」較大者；特定癌症第 2～6 年起加碼 10%～50%。

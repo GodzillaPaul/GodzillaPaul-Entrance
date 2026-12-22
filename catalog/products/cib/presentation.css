@@ -236,3 +236,43 @@
 .clz-p9-total>div{display:flex;align-items:baseline;gap:.2em;color:var(--ink-muted);font-size:.88em;white-space:nowrap}
 .clz-p9-total b{color:var(--fubon-blue)}.clz-p9-total strong{margin-left:.35em;padding-left:.55em;border-left:2px solid var(--fubon-teal);color:var(--fubon-teal);font-size:1.35em}
 
+
+/* P15｜豁免卡放進「特定手術」右側空格，避免超出投影片底部 */
+@media (min-width:769px){.clz-calc-slide .cc-bene-grid .cc-card.green{grid-column:auto}}
+
+/* P8｜SDG／SDH／本商品 × 10／20／30 年繳 */
+.p8-grid{display:grid;grid-template-columns:minmax(0,4.75fr) minmax(0,4fr) minmax(0,4fr);gap:.7em}
+.p8-card{--bg:#e3eaf7;--hd:#cfdcf2;border-radius:1em;overflow:hidden;background:var(--bg);border:1px solid rgba(1,72,101,.14);box-shadow:0 16px 40px rgba(1,72,101,.08)}
+.p8-sdh{--bg:#fdf4d9;--hd:#f9e8b4}.p8-cia{--bg:#e4f9e2;--hd:#c5efc4}.p8-cib{--bg:#f3e4f0;--hd:#e7cbe2}
+.p8-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;color:#142335;font-variant-numeric:tabular-nums}
+.p8-table th,.p8-table td{padding:0 .1em;border-bottom:1px solid rgba(1,72,101,.12);white-space:nowrap;vertical-align:middle}
+.p8-table tbody tr:last-child>*{border-bottom:0}
+.p8-table .p8-name th{height:2.15em;font-size:1.75em;font-weight:900;letter-spacing:.03em;background:var(--hd)}
+.p8-table .p8-cols th{height:3.5em;font-size:.95em;line-height:1.3;font-weight:800;color:#33485a}
+.p8-table tbody td{height:2.95em;font-size:1.2em;font-weight:750}
+.p8-table .age{width:15.8%;background:#eef1f4!important;color:#0f3345;font-weight:900}
+.p8-table tbody .age{font-size:1.1em}.p8-table .p8-name .age{font-size:1.05em;letter-spacing:0}
+.p8-table .warn{color:#d8352a;font-weight:900}
+.p8-cia .cov,.p8-cib .cov{color:#d8352a;font-weight:950}
+@media(min-width:901px){.p8-card:not(:first-child) .age{display:none}}
+@media(max-width:900px){.p8-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* P7｜年齡區間罹癌比例：突顯 50–64 歲 */
+.p7-body{display:flex;gap:2.4em;align-items:center;flex:1;min-height:0}
+.p7-chart{flex:0 0 auto;position:relative;width:30em;height:30em}
+.p7-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#d8291f}
+.p7-center b{font-size:3.5em;font-weight:900;line-height:1}.p7-center span{margin-top:.35em;font-size:1.25em;font-weight:800;color:#24384a}
+.p7-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:1em}
+.p7-focus{position:relative;padding:1.3em 1.6em 1.35em;border-radius:1em;background:linear-gradient(135deg,#e0322b,#b81d25);color:#fff;box-shadow:0 18px 44px rgba(200,35,35,.26)}
+.p7-focus:before{content:"";position:absolute;left:-1.25em;top:50%;margin-top:-1em;border:solid transparent;border-width:1em 1.3em 1em 0;border-right-color:#cc2828}
+.p7-kicker{display:inline-block;padding:.2em .8em;border-radius:99px;background:#fff;color:#c4221f;font-size:1.1em;font-weight:900}
+.p7-focus h3{margin:.4em 0 .45em;font-size:1.95em;line-height:1.3;font-weight:900;color:#fff}.p7-focus h3 em{font-style:normal;font-size:1.4em;color:#ffe27a}
+.slide .p7-focus ul,.slide .p7-rows{list-style:none;margin:0;padding:0}
+.slide .p7-focus li{position:relative;padding-left:1.1em;font-size:1.3em;line-height:1.6;font-weight:600}
+.p7-focus li:before{content:"";position:absolute;left:.15em;top:.68em;width:.4em;height:.4em;border-radius:50%;background:#ffe27a}.p7-focus li b{color:#ffe27a;font-weight:900}
+.slide .p7-rows li{display:grid;grid-template-columns:1em 5.4em 3.2em 1fr;gap:.6em;align-items:center;padding:.36em .2em;font-size:1.2em;line-height:1.4;border-bottom:1px solid rgba(1,72,101,.12)}
+.p7-rows i{width:1em;height:1em;border-radius:.2em}.p7-rows strong{font-weight:900}.p7-rows span{color:#5b6d7c}
+.p7-total{padding:.55em .9em;border-left:4px solid #d8291f;border-radius:.4em;background:rgba(216,41,31,.08);font-size:1.4em;font-weight:800;color:#24384a}.p7-total b{color:#d8291f;font-size:1.25em}
+@media(max-width:768px){.p7-body{flex-direction:column;align-items:stretch;gap:1em}.p7-chart{width:min(100%,24em);height:auto;aspect-ratio:1;align-self:center}
+.p7-focus:before{left:50%;top:-1.1em;margin:0 0 0 -1em;border-width:0 1em 1.2em;border-color:transparent transparent #d02c28}.p7-focus h3{font-size:1.6em}
+.slide .p7-rows li{grid-template-columns:1em 5.2em 2.8em 1fr}}

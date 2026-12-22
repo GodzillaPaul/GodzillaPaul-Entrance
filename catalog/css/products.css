@@ -315,8 +315,8 @@ body { background: var(--bg); }
 .card-pfj  { --c: #b14f78; --soft: rgba(177,79,120,.18); }
 .card-und  { --c: #d4961a; --soft: rgba(212,150,26,.18); }
 .card-uos  { --c: #1f7fa8; --soft: rgba(31,127,168,.18); }
-.card-clz  { --c: #1a6ea0; --soft: rgba(26,110,160,.18); }
-.card-clx  { --c: #b83365; --soft: rgba(184,51,101,.18); }
+.card-cia  { --c: #1a6ea0; --soft: rgba(26,110,160,.18); }
+.card-cib  { --c: #b83365; --soft: rgba(184,51,101,.18); }
 .card-pfn      { --c: #c0392b; --soft: rgba(192,57,43,.18); }
 .card-property { --c: #2e7d52; --soft: rgba(46,125,82,.18); }
 
@@ -461,8 +461,8 @@ div.card:hover { transform: translateY(-7px); box-shadow: 0 32px 90px rgba(0,0,0
   transition: background .2s;
 }
 .pitch-btn:hover { background: rgba(255,255,255,.16); }
-.card-clz .pitch-btn { color: color-mix(in srgb, var(--c) 90%, white 30%); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
-.card-clx .pitch-btn { color: color-mix(in srgb, var(--c) 90%, white 30%); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+.card-cia .pitch-btn { color: color-mix(in srgb, var(--c) 90%, white 30%); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+.card-cib .pitch-btn { color: color-mix(in srgb, var(--c) 90%, white 30%); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
 
 .card-dual-actions .cta { text-decoration: none; }
 

@@ -258,228 +258,48 @@ new Chart(document.getElementById('chart-cancer'),{
   }]
 });
 
-// Slide 07: 年齡罹癌圓餅 (donut)
+// Slide 07: 年齡罹癌圓餅：50–64 歲為主角（紅色、拉出、轉到右側對準說明卡）
 new Chart(document.getElementById('chart-pie'),{
   type:'doughnut',
   data:{
-    labels:['65歲以上（47%）','50–64歲（39%）','40–49歲（11%）','0–39歲（3%）'],
+    labels:['0–39歲','40–49歲','50–64歲','65歲以上'],
     datasets:[{
-      data:[47,39,11,3],
-      backgroundColor:['#014865','#1a5c8a','#2980b9','#5dade2'],
+      data:[3, 11, 39, 47],
+      backgroundColor:['#d5e2ec', '#abc4d6', '#e0322b', '#6f93ad'],
+      offset:ctx=>ctx.dataIndex===2?ctx.chart.width*.07:0,
       borderWidth:2,borderColor:'#F0F6F9',
     }]
   },
   options:{
     responsive:true,maintainAspectRatio:false,
-    cutout:'55%',
+    rotation:-30.6,cutout:'50%',
+    layout:{padding:ctx=>ctx.chart.width*.05},
     plugins:{
       legend:{display:false},
       tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.parsed+'%'}}
     },
     animation:{duration:900,easing:'easeOutQuart'}
-  }
-});
-
-// ══ CLZ Calculator – official rate table ══
-const CLZ_RATES = {
-  10:{18:420,19:430,20:439,21:450,22:461,23:472,24:483,25:494,26:504,27:515,
-      28:526,29:537,30:548,31:562,32:576,33:590,34:604,35:618,36:632,37:646,
-      38:660,39:674,40:688,41:705,42:721,43:738,44:755,45:772,46:788,47:805,
-      48:822,49:838,50:855,51:888,52:922,53:955,54:988,55:1022,56:1055,
-      57:1088,58:1121,59:1155,60:1188},
-  20:{18:222,19:228,20:233,21:239,22:246,23:252,24:258,25:265,26:271,27:277,
-      28:283,29:290,30:296,31:306,32:315,33:325,34:334,35:344,36:354,37:363,
-      38:373,39:382,40:392,41:412,42:433,43:453,44:473,45:494,46:514,47:534,
-      48:554,49:575,50:595}
-};
-const CLX_RATES = {
-  10:{18:435,19:440,20:445,21:450,22:455,23:460,24:465,25:470,26:480,27:490,
-      28:500,29:510,30:515,31:525,32:535,33:545,34:555,35:565,36:575,37:580,
-      38:590,39:600,40:610,41:620,42:630,43:640,44:650,45:660,46:670,47:680,
-      48:690,49:700,50:710,51:720,52:730,53:740,54:755,55:765,56:780,57:795,
-      58:825,59:845,60:880},
-  20:{18:230,19:235,20:240,21:245,22:250,23:255,24:260,25:265,26:270,27:275,
-      28:280,29:285,30:290,31:295,32:300,33:310,34:315,35:325,36:330,37:335,
-      38:345,39:350,40:355,41:365,42:370,43:380,44:390,45:400,46:410,47:420,
-      48:435,49:450,50:470}
-};
-const CALC_PRODUCTS = {
-  CLX:{
-    chip:'CLX 官方費率・女性專屬', label:'女性特定癌症加碼', summary:'乳癌、子宮頸癌等女性11項',
-    disease:'紅斑性狼瘡腎病變／類風濕關節炎，保額 10%', surgery:'尿失禁、骨盆底等女性 14 項，保額 2%',
-    source:'＊依富邦人壽 CLX 官方費率表（女性），實際保費以核保結果為準。保險年齡：足歲餘數超過6個月加計1歲。投保年齡：10年繳18～60歲，20年繳18～50歲。',
-    kicker:'CLX｜女性專屬',
-    cancers:[['C43','皮膚惡性黑色素瘤'],['C44','皮膚之其他及未明示惡性腫瘤'],['C50','乳房惡性腫瘤'],['C51','外陰惡性腫瘤'],['C52','陰道惡性腫瘤'],['C53','子宮頸惡性腫瘤'],['C54','子宮體惡性腫瘤'],['C55','未明示部位子宮惡性腫瘤'],['C56','卵巢惡性腫瘤'],['C57','其他及未明示女性生殖器官惡性腫瘤'],['C58','胎盤惡性腫瘤']]
   },
-  CLZ:{
-    chip:'CLZ 官方費率・男性專屬', label:'男性特定癌症加碼', summary:'攝護腺、大腸等男性9項',
-    disease:'主動脈手術／嚴重肝硬化，保額 10%，第 2 年起', surgery:'攝護腺等男性 8 項手術，保額 2%，限一次',
-    source:'＊依富邦人壽 CLZ 官方費率表（男性），實際保費以核保結果為準。保險年齡：足歲餘數超過6個月加計1歲。投保年齡：10年繳18～60歲，20年繳18～50歲。',
-    kicker:'CLZ｜男性專屬',
-    cancers:[['C18','結腸惡性腫瘤'],['C19','直腸乙狀結腸連接處惡性腫瘤'],['C20','直腸惡性腫瘤'],['C21','肛門及肛門管惡性腫瘤'],['C60','陰莖惡性腫瘤'],['C61','攝護腺惡性腫瘤'],['C62','睪丸惡性腫瘤'],['C63','其他及未明示男性生殖器官惡性腫瘤'],['C67','膀胱惡性腫瘤']]
-  }
-};
-const FREQ_FACTOR = {annual:1,semi:0.52,quarter:0.262,month:0.088};
-const FREQ_LABEL  = {annual:'年繳',semi:'半年繳',quarter:'季繳',month:'月繳'};
-const FREQ_TIMES  = {annual:1,semi:2,quarter:4,month:12};
-const _cc = {product:'CLZ',per:10,freq:'annual'};
-
-function setCalcProduct(product){
-  if(!CALC_PRODUCTS[product]) return;
-  _cc.product=product;
-  const data=CALC_PRODUCTS[product];
-  document.querySelectorAll('.cc-product-btn').forEach(btn=>{
-    const active=btn.dataset.product===product;
-    btn.classList.toggle('on',active);
-    btn.setAttribute('aria-pressed',String(active));
-  });
-  const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-  setText('cc-product-chip',data.chip);
-  setText('cc-specific-label',data.label);
-  setText('cc-disease-note',data.disease);
-  setText('cc-surgery-note',data.surgery);
-  setText('cc-source-note',data.source);
-  const specificNote=document.getElementById('cc-specific-note');
-  if(specificNote)specificNote.innerHTML=`${data.summary}，第6年起最高 <span id="b-specific-total" style="color:#d43050;font-weight:900;">—</span> 萬`;
-  const payWrap=document.getElementById('cc-pay-discount-wrap');
-  if(payWrap)payWrap.style.display=product==='CLX'?'':'none';
-  const listBtn=document.querySelector('.cc-cancer-list-btn');
-  if(listBtn)listBtn.textContent=`哪些癌症多 50%｜完整 ${data.cancers.length} 項`;
-  closeCancerList();
-  clzCalc();
-}
-function openCancerList(){
-  const data=CALC_PRODUCTS[_cc.product];
-  const modal=document.getElementById('cc-cancer-modal');
-  const grid=document.getElementById('cc-cancer-grid');
-  if(!modal||!grid)return;
-  document.getElementById('cc-cancer-kicker').textContent=data.kicker;
-  document.getElementById('cc-cancer-title').textContent=`多 50% 的 ${data.cancers.length} 項特定癌症`;
-  grid.replaceChildren(...data.cancers.map(([code,name])=>{
-    const item=document.createElement('div');item.className='cc-cancer-item';
-    const badge=document.createElement('b');badge.textContent=code;
-    const label=document.createElement('span');label.textContent=name;
-    item.append(badge,label);return item;
-  }));
-  modal.hidden=false;
-  modal.querySelector('.cc-cancer-close')?.focus();
-}
-function closeCancerList(){
-  const modal=document.getElementById('cc-cancer-modal');
-  if(modal)modal.hidden=true;
-}
-
-function clzSet(key,val,btn){
-  _cc[key]=val;
-  btn.closest('.cc-btn-row').querySelectorAll('.cc-btn').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  clzCalc();
-}
-function syncCov(v){
-  document.getElementById('cc-cov-num').value=v;
-  clzCalc();
-}
-function syncCovNum(v){
-  const c=Math.min(300,Math.max(50,Math.round(parseFloat(v)/10)*10))||100;
-  document.getElementById('cc-cov-num').value=c;
-  document.getElementById('cc-cov-range').value=c;
-  clzCalc();
-}
-function clzROC(){
-  const y=parseInt(document.getElementById('cc-roc-y').value);
-  const m=parseInt(document.getElementById('cc-roc-m').value);
-  const d=parseInt(document.getElementById('cc-roc-d').value);
-  const tag=document.getElementById('cc-age-tag');
-  if(!y||!m||!d||y<40||y>114||m<1||m>12||d<1||d>31){tag.classList.remove('vis','cc-age-err');return;}
-  const dob=new Date(y+1911,m-1,d);
-  if(dob.getMonth()!==m-1){tag.classList.remove('vis');return;}
-  const now=new Date();
-  let ay=now.getFullYear()-dob.getFullYear();
-  const thisYrBday=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
-  if(now<thisYrBday)ay--;
-  const lastBdayYr=now>=thisYrBday?now.getFullYear():now.getFullYear()-1;
-  const halfBday=new Date(lastBdayYr,dob.getMonth()+6,dob.getDate());
-  const age=ay+(now>halfBday?1:0);
-  const btn20=document.getElementById('btn20yr');
-  if(age>50){btn20.disabled=true;btn20.classList.remove('on');if(_cc.per===20){_cc.per=10;document.getElementById('btn10yr').classList.add('on');}}
-  else{btn20.disabled=false;}
-  const valid=age>=18&&age<=(_cc.per===20?50:60);
-  tag.classList.add('vis');
-  if(!valid){tag.classList.add('cc-age-err');document.getElementById('cc-age-num').textContent=age+' 歲（超出範圍）';return;}
-  tag.classList.remove('cc-age-err');
-  document.getElementById('cc-age-num').textContent=age;
-  clzCalc();
-}
-function clzCalc(){
-  const y=parseInt(document.getElementById('cc-roc-y').value);
-  const m=parseInt(document.getElementById('cc-roc-m').value);
-  const d=parseInt(document.getElementById('cc-roc-d').value);
-  if(!y||!m||!d)return;
-  const dob=new Date(y+1911,m-1,d);
-  if(dob.getMonth()!==m-1)return;
-  const now=new Date();
-  let ay=now.getFullYear()-dob.getFullYear();
-  const thisYrBday=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
-  if(now<thisYrBday)ay--;
-  const lastBdayYr=now>=thisYrBday?now.getFullYear():now.getFullYear()-1;
-  const halfBday=new Date(lastBdayYr,dob.getMonth()+6,dob.getDate());
-  const age=ay+(now>halfBday?1:0);
-  const per=_cc.per,freq=_cc.freq;
-  const rateTable=_cc.product==='CLX'?CLX_RATES:CLZ_RATES;
-  const rate=rateTable[per]&&rateTable[per][age];
-  if(!rate)return;
-  const cov=parseInt(document.getElementById('cc-cov-num').value)||100;
-  const annual=rate*cov;
-  const freqPrem=Math.round(annual*FREQ_FACTOR[freq]);
-  const total=annual*per;
-  const maturity=Math.round(total*1.06);
-  const hasDisc=document.getElementById('cc-discount').checked;
-  const hasPayDisc=_cc.product==='CLX'&&document.getElementById('cc-pay-discount')?.checked&&freq==='annual';
-  const discounted=Math.round(annual*(hasDisc?0.99:1)*(hasPayDisc?0.99:1));
-  const daily=Math.ceil(annual/365);
-
-  // Show hero
-  const hero=document.getElementById('cc-prem-hero');
-  hero.classList.add('vis');
-
-  // Numbers — no floating point issues
-  const f=n=>n.toLocaleString();
-  document.getElementById('cc-annual').textContent=f(annual);
-  document.getElementById('cc-total').textContent=f(total);
-  document.getElementById('cc-maturity').textContent=f(maturity);
-  document.getElementById('cc-daily').textContent='約 '+f(daily)+' 元 ／ 天';
-
-  // Freq note
-  const fn=document.getElementById('cc-freq-note');
-  if(freq!=='annual'){
-    fn.style.display='block';
-    fn.textContent=FREQ_LABEL[freq]+'每期 '+f(freqPrem)+' 元（年繳×'+FREQ_FACTOR[freq]+'）';
-  } else {fn.style.display='none';}
-
-  // Discount note
-  const dn=document.getElementById('cc-disc-note');
-  if(hasDisc||hasPayDisc){
-    dn.style.display='block';
-    dn.textContent=(hasDisc?'健康管理折扣':'年繳折扣')+'後年繳 '+f(discounted)+' 元'+(hasDisc?'（第2保單年度起）':'');
-  } else {dn.style.display='none';}
-
-  // Benefits — all integers, clean display
-  document.getElementById('bene-cov').textContent=cov;
-  document.getElementById('b-heavy').textContent=cov;
-  document.getElementById('b-specific').textContent=Math.round(cov*0.5);
-  const productData=CALC_PRODUCTS[_cc.product];
-  const specificNote=document.getElementById('cc-specific-note');
-  if(specificNote)specificNote.innerHTML=`${productData.summary}，第6年起最高 <span id="b-specific-total" style="color:#d43050;font-weight:900;">${Math.round(cov*1.5)}</span> 萬`;
-  document.getElementById('b-light').textContent=Math.round(cov*0.1);
-  document.getElementById('b-disease').textContent=Math.round(cov*0.1);
-  document.getElementById('b-surgery').textContent=(cov*0.02%1===0)?cov*0.02:(cov*0.02).toFixed(1);
-}
-function clzSet(k,v,btn){
-  _cc[k]=v;
-  btn.closest('.cc-btn-row').querySelectorAll('.cc-btn').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  clzCalc();
-}
+  plugins:[{
+    afterDatasetsDraw(chart){
+      const ctx=chart.ctx,W=chart.width;
+      chart.getDatasetMeta(0).data.forEach((arc,i)=>{
+        const p=arc.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius']);
+        const mid=(p.startAngle+p.endAngle)/2,small=i===0,focus=i===2;
+        const r=small?p.outerRadius+W*.035:(p.innerRadius+p.outerRadius)/2+(focus?W*.03:0);
+        const x=p.x+Math.cos(mid)*r,y=p.y+Math.sin(mid)*r,pct=chart.data.datasets[0].data[i]+'%';
+        ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillStyle=small||i===1?'#24384a':'#fff';
+        if(small){ctx.font=`800 ${W*.036}px 'Noto Sans TC'`;ctx.fillText(pct,x,y);}
+        else{
+          ctx.font=`900 ${W*(focus?.075:.052)}px 'Noto Sans TC'`;ctx.fillText(pct,x,y-W*.018);
+          ctx.font=`700 ${W*(focus?.034:.03)}px 'Noto Sans TC'`;ctx.fillText(chart.data.labels[i],x,y+W*(focus?.04:.028));
+        }
+        ctx.restore();
+      });
+    }
+  }]
+});
 
 // P10｜逐步播放理賠故事（預設完整顯示，方便列印與靜態閱讀）
 let _clzStoryStep=0;

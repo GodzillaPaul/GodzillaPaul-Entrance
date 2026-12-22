@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>男性專屬癌症險・CLZ</title>
+<title>男性專屬癌症險・CIA</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js">
 requestAnimationFrame(triggerActiveChart);
 </script>
   <link rel="stylesheet" href="style.css?v=23">
-  <link rel="stylesheet" href="presentation.css">
+  <link rel="stylesheet" href="presentation.css?v=20261222f">
 <!-- GodzillaPaul favicon / app icons -->
 <link rel="icon" href="../../../login-assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="../../../login-assets/favicon-16x16.png">
@@ -145,7 +145,7 @@ requestAnimationFrame(triggerActiveChart);
   <div class="chart-wrap animate-line" style="--i:3">
     <canvas id="chart-pop"></canvas>
   </div>
-  <div class="slide-sig"><span class="dot"></span>豪愛無憂 CLZ</div>
+  <div class="slide-sig"><span class="dot"></span>豪愛守護 CIA</div>
   <div class="slide-pg">03 / 15</div>
 </section>
 
@@ -159,7 +159,7 @@ requestAnimationFrame(triggerActiveChart);
   <div class="chart-wrap animate-line" style="--i:3">
     <canvas id="chart-gender"></canvas>
   </div>
-  <div class="slide-sig"><span class="dot"></span>豪愛無憂 CLZ</div>
+  <div class="slide-sig"><span class="dot"></span>豪愛守護 CIA</div>
   <div class="slide-pg">04 / 15</div>
 </section>
 
@@ -173,7 +173,7 @@ requestAnimationFrame(triggerActiveChart);
   <div class="chart-wrap animate-line" style="--i:3">
     <canvas id="chart-cancer"></canvas>
   </div>
-  <div class="slide-sig"><span class="dot"></span>豪愛無憂 CLZ</div>
+  <div class="slide-sig"><span class="dot"></span>豪愛守護 CIA</div>
   <div class="slide-pg">05 / 15</div>
 </section>
 
@@ -197,94 +197,97 @@ requestAnimationFrame(triggerActiveChart);
     </div>
     <div class="animate-line" style="--i:5;font-size:var(--fs-body);color:var(--ink-muted);">您身邊 35 位男性友人中，可能就有 1 位正在面對癌症</div>
   </div>
-  <div class="slide-sig"><span class="dot"></span>豪愛無憂 CLZ</div>
+  <div class="slide-sig"><span class="dot"></span>豪愛守護 CIA</div>
   <div class="slide-pg">06 / 15</div>
 </section>
 
 <!-- ═══════════════════════════════
      Slide 07 · 年齡罹癌比例
 ════════════════════════════════ -->
-<section class="slide">
-  <h2 class="animate-line" style="--i:0">男性各年齡區間罹癌比例</h2>
-  <div class="teal-header animate-line" style="--i:1">50 歲以上為男性罹癌的高峰起點</div>
-  <div style="display:flex;gap:3em;align-items:center;flex:1;" class="animate-line" style="--i:2">
-    <div style="flex:0 0 auto;position:relative;width:22em;height:22em;">
-      <canvas id="chart-pie"></canvas>
-      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;">
-        <div style="font-size:2.6em;font-weight:900;color:var(--rose);line-height:1;">86%</div>
-        <div style="font-size:1.05em;color:var(--ink-muted);">50歲以上</div>
-      </div>
-    </div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:0.9em;">
-      <div style="display:flex;align-items:flex-start;gap:0.8em;">
-        <div style="width:1.1em;height:1.1em;border-radius:3px;background:#5dade2;flex-shrink:0;margin-top:0.2em;"></div>
-        <div style="font-size:1.35em;"><strong>0–39 歲（青年期）：3%</strong><br><span style="color:var(--ink-muted);font-size:0.9em;">人數較少，整體穩定</span></div>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:0.8em;">
-        <div style="width:1.1em;height:1.1em;border-radius:3px;background:#2980b9;flex-shrink:0;margin-top:0.2em;"></div>
-        <div style="font-size:1.35em;"><strong>40–49 歲（壯年期）：11%</strong><br><span style="color:var(--ink-muted);font-size:0.9em;">風險攀升，留意特定癌症</span></div>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:0.8em;">
-        <div style="width:1.1em;height:1.1em;border-radius:3px;background:#1a5c8a;flex-shrink:0;margin-top:0.2em;"></div>
-        <div style="font-size:1.35em;"><strong>50–64 歲（中年期）：<span style="color:var(--rose);">39%</span></strong><br><span style="color:var(--ink-muted);font-size:0.9em;">肝癌、肺癌、大腸癌的高峰區</span></div>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:0.8em;">
-        <div style="width:1.1em;height:1.1em;border-radius:3px;background:#014865;flex-shrink:0;margin-top:0.2em;"></div>
-        <div style="font-size:1.35em;"><strong>65 歲以上（高齡期）：<span style="color:var(--rose);">47%</span></strong><br><span style="color:var(--ink-muted);font-size:0.9em;">隨長壽風險與攝護腺癌累積</span></div>
-      </div>
-      <div style="background:rgba(224,62,87,0.08);border-radius:0.4em;padding:0.7em 1em;border-left:3px solid var(--rose);">
-        <span style="font-size:1.45em;font-weight:800;color:var(--rose);">約 86% 癌症個案集中在 50 歲以上</span><br>
-        <span style="font-size:1.15em;color:var(--ink-muted);">（中高齡風險顯著增加）</span>
-      </div>
-    </div>
-  </div>
-  <div class="slide-sig"><span class="dot"></span>豪愛無憂 CLZ</div>
-  <div class="slide-pg">07 / 15</div>
+<section class="slide p7-slide">
+<h2 class="animate-line" style="--i:0">男性各年齡區間罹癌比例</h2>
+<div class="teal-header animate-line" style="--i:1">50 歲以上為男性罹癌的高峰起點</div>
+<div class="p7-body animate-line" style="--i:2">
+<div class="p7-chart"><canvas id="chart-pie" role="img" aria-label="男性罹癌年齡占比：0–39 歲 3%、40–49 歲 11%、50–64 歲 39%、65 歲以上 47%"></canvas>
+<div class="p7-center"><b>39%</b><span>50–64 歲</span></div></div>
+<div class="p7-side">
+<div class="p7-focus">
+<div class="p7-kicker">最該警戒的 15 年</div>
+<h3>50–64 歲，占全部男性罹癌個案 <em>39%</em></h3>
+<ul>
+<li>每 10 位男性罹癌者，約 <b>4 位</b>落在這個區間</li>
+<li>平均每一歲的占比，是 40–49 歲的 <b>2 倍以上</b></li>
+<li>肝癌、肺癌、大腸癌的高峰區，也常是還在工作、扛家計的年紀</li>
+</ul>
+</div>
+<ul class="p7-rows">
+<li><i style="background:#d5e2ec"></i><b>0–39 歲</b><strong>3%</strong><span>人數較少，整體穩定</span></li>
+<li><i style="background:#abc4d6"></i><b>40–49 歲</b><strong>11%</strong><span>風險攀升，留意特定癌症</span></li>
+<li><i style="background:#6f93ad"></i><b>65 歲以上</b><strong>47%</strong><span>隨長壽風險與攝護腺癌累積</span></li>
+</ul>
+<div class="p7-total">約 <b>86%</b> 癌症個案集中在 50 歲以上</div>
+</div>
+</div>
+<div class="slide-sig"><span class="dot"></span>豪愛守護 CIA</div>
+<div class="slide-pg">07 / 15</div>
 </section>
 
 <!-- ═══════════════════════════════
-     Slide 08 · 商品保費比較（10年/20年分開）
+     Slide 08 · 商品保費比較（10／20／30 年繳）
 ════════════════════════════════ -->
-<section class="slide v13-premium-slide">
-  <div class="v13-premium-head animate-line" style="--i:0">
-    <div>
-      <h2>商品保費比較（SDG / SDH / CLZ）</h2>
-      <div class="v13-premium-sub">CLZ 以 <strong>150 萬</strong> 保額對比 SDG / SDH 的 100 萬保額；拆開 10 年與 20 年，客戶比較不會看花。</div>
-    </div>
-    <div class="v13-premium-note">單位：總保費／新台幣萬元</div>
-  </div>
-  <div class="v13-premium-grid animate-line" style="--i:1">
-    <div class="v13-premium-card">
-      <div class="v13-card-title"><span>10 年繳</span><small>短繳壓力與總成本</small></div>
-      <table class="v13-premium-table">
-        <thead><tr><th>年齡</th><th>SDG<br><small>100萬</small></th><th>SDH<br><small>100萬</small></th><th class="clz">CLZ<br><small>150萬</small></th></tr></thead>
-        <tbody>
-          <tr><td>18歲</td><td>60.5</td><td>87.6</td><td class="clz">63.0</td></tr>
-          <tr><td>30歲</td><td>71.9</td><td>89.1</td><td class="clz">82.2</td></tr>
-          <tr><td>40歲</td><td>83.1</td><td>91.0</td><td class="clz">103.2</td></tr>
-          <tr><td>50歲</td><td>100</td><td>135</td><td class="clz">128.3 <em>優勢</em></td></tr>
-          <tr><td>60歲</td><td class="warn">283</td><td class="warn">250</td><td class="clz">178.2 <em>優勢</em></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="v13-premium-card">
-      <div class="v13-card-title"><span>20 年繳</span><small>長繳分散與總成本</small></div>
-      <table class="v13-premium-table">
-        <thead><tr><th>年齡</th><th>SDG<br><small>100萬</small></th><th>SDH<br><small>100萬</small></th><th class="clz">CLZ<br><small>150萬</small></th></tr></thead>
-        <tbody>
-          <tr><td>18歲</td><td>62.0</td><td>80.0</td><td class="clz">66.6</td></tr>
-          <tr><td>30歲</td><td>77.4</td><td>86.1</td><td class="clz">88.8</td></tr>
-          <tr><td>40歲</td><td>97.6</td><td>97.0</td><td class="clz">117.6</td></tr>
-          <tr><td>50歲</td><td class="warn">178</td><td class="warn">174</td><td class="clz">178.5</td></tr>
-          <tr class="empty-row"><td>60歲</td><td colspan="3">原始資料未列 20 年繳</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-  <div class="v13-premium-bottom animate-line" style="--i:2">
-    <strong>重點：</strong>CLZ 欄位以既有正式費率表 × 150 萬保額 × 繳費年期計算；商品比較仍須同時考量保額與給付差異。
-  </div>
-  <div class="slide-pg">08 / 15</div>
+<section class="slide v13-premium-slide p8-slide">
+<div class="v13-premium-head animate-line" style="--i:0">
+<div>
+<h2>商品保費比較（SDG / SDH / CIA）</h2>
+<div class="v13-premium-sub">CIA 保額 <strong>150 萬</strong> ＝ 基本保額 100 萬＋男性特定癌症加碼最高 50 萬（第 6 年起）</div>
+</div>
+</div>
+<div class="p8-grid animate-line" style="--i:1">
+<div class="p8-card p8-sdg">
+<table class="p8-table">
+<thead><tr class="p8-name"><th class="age">男性</th><th colspan="4">SDG</th></tr>
+<tr class="p8-cols"><th class="age">年齡</th><th>保額</th><th>十年<br>總保費</th><th>二十年<br>總保費</th><th>三十年<br>總保費</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="age">0歲</th><td class="cov">100萬</td><td>45.7萬</td><td>48.1萬</td><td>51.1萬</td></tr>
+<tr><th scope="row" class="age">18歲</th><td class="cov">100萬</td><td>60.5萬</td><td>63.0萬</td><td>68.6萬</td></tr>
+<tr><th scope="row" class="age">30歲</th><td class="cov">100萬</td><td>72.0萬</td><td>77.4萬</td><td>89.1萬</td></tr>
+<tr><th scope="row" class="age">40歲</th><td class="cov">100萬</td><td>83.2萬</td><td>97.6萬</td><td>140.5萬</td></tr>
+<tr><th scope="row" class="age">50歲</th><td class="cov">100萬</td><td>100.9萬</td><td class="warn">178.4萬</td><td>—</td></tr>
+<tr><th scope="row" class="age">60歲</th><td class="cov">100萬</td><td class="warn">283.3萬</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="p8-card p8-sdh">
+<table class="p8-table">
+<thead><tr class="p8-name"><th class="age">男性</th><th colspan="4">SDH</th></tr>
+<tr class="p8-cols"><th class="age">年齡</th><th>保額</th><th>十年<br>總保費</th><th>二十年<br>總保費</th><th>三十年<br>總保費</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="age">0歲</th><td class="cov">100萬</td><td>86.6萬</td><td>80.2萬</td><td>75.7萬</td></tr>
+<tr><th scope="row" class="age">18歲</th><td class="cov">100萬</td><td>87.6萬</td><td>81.2萬</td><td>78.7萬</td></tr>
+<tr><th scope="row" class="age">30歲</th><td class="cov">100萬</td><td>89.1萬</td><td>86.1萬</td><td>90.6萬</td></tr>
+<tr><th scope="row" class="age">40歲</th><td class="cov">100萬</td><td>91.1萬</td><td>97.0萬</td><td>127.7萬</td></tr>
+<tr><th scope="row" class="age">50歲</th><td class="cov">100萬</td><td class="warn">135.1萬</td><td class="warn">174.2萬</td><td>—</td></tr>
+<tr><th scope="row" class="age">60歲</th><td class="cov">100萬</td><td class="warn">250.5萬</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="p8-card p8-cia">
+<table class="p8-table">
+<thead><tr class="p8-name"><th class="age">男性</th><th colspan="4">CIA</th></tr>
+<tr class="p8-cols"><th class="age">年齡</th><th>保額</th><th>十年<br>總保費</th><th>二十年<br>總保費</th><th>三十年<br>總保費</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="age">0歲</th><td class="cov">150萬</td><td>31.7萬</td><td>33.7萬</td><td>34.7萬</td></tr>
+<tr><th scope="row" class="age">18歲</th><td class="cov">150萬</td><td>42.6萬</td><td>44.5萬</td><td>47.5萬</td></tr>
+<tr><th scope="row" class="age">30歲</th><td class="cov">150萬</td><td>54.9萬</td><td>59.4萬</td><td>65.3萬</td></tr>
+<tr><th scope="row" class="age">40歲</th><td class="cov">150萬</td><td>68.8萬</td><td>78.2萬</td><td>96.5萬</td></tr>
+<tr><th scope="row" class="age">50歲</th><td class="cov">150萬</td><td>85.6萬</td><td class="warn">118.8萬</td><td>—</td></tr>
+<tr><th scope="row" class="age">60歲</th><td class="cov">150萬</td><td class="warn">118.8萬</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="v13-premium-bottom animate-line" style="--i:2"><strong>重點：</strong>CIA 欄依 115.10.23 起適用之官方費率、基本保額 100 萬計算，已含繳費方式折扣 1%。20 年繳投保至 55 歲、30 年繳投保至 45 歲；各商品保障內容不同，比較時須同時考量給付差異。</div>
+<div class="slide-pg">08 / 15</div>
 </section>
 
 <!-- ═══════════════════════════════
@@ -292,24 +295,24 @@ requestAnimationFrame(triggerActiveChart);
 ════════════════════════════════ -->
 <section class="slide clz-case-slide">
   <div class="clz-new-head animate-line" style="--i:0">
-    <div><span>CLZ CASE STUDY</span><h2>29,600 元不是拿來比報酬，是換取 100 萬風險保障</h2></div>
+    <div><span>CIA CASE STUDY</span><h2>29,700 元不是拿來比報酬，是換取 100 萬風險保障</h2></div>
     <div class="clz-person-pill"><b>30</b><span>歲富先生</span></div>
   </div>
   <div class="clz-compare animate-line" style="--i:1">
     <article class="clz-compare-card clz-bank" tabindex="0">
       <div class="clz-card-label">一般儲蓄｜確定性累積</div>
       <h3>放在銀行</h3>
-      <div class="clz-equation"><b>29,600</b><span>× 20 年</span><strong>592,000 <small>元</small></strong></div>
-      <p>總累積金額（未計利息）</p>
+      <div class="clz-equation"><b>29,700</b><span>× 20 年</span><strong>594,000 <small>元</small></strong></div>
+      <p>總累積金額（未計利息）；年繳保費已含繳費方式折扣 1%</p>
     </article>
     <article class="clz-compare-card clz-protect" tabindex="0">
-      <div class="clz-card-label">豪愛無憂 CLZ｜重大風險轉嫁</div>
+      <div class="clz-card-label">豪愛守護 CIA｜重大風險轉嫁</div>
       <div class="clz-protect-top"><h3>用保險轉嫁風險</h3><strong>100 <small>萬保額</small></strong></div>
       <div class="clz-benefit-row"><span>第 2 年罹患重度癌症</span><b>理賠 100 萬</b></div>
       <div class="clz-benefit-row"><span>第 6 年罹患特定癌症</span><b>額外加給 50 萬</b></div>
-      <div class="clz-benefit-row secondary"><span>特定傷病／攝護腺特定手術</span><b>10 萬／2 萬</b></div>
+      <div class="clz-benefit-row secondary"><span>頭部創傷、燒燙傷／攝護腺特定手術</span><b>10 萬／2 萬</b></div>
       <div class="clz-p9-total"><span>保障給付結論</span><div><b>100萬</b>＋<b>50萬</b>＋<b>10萬</b>＋<b>2萬</b><strong>＝162萬</strong></div></div>
-      <div class="clz-return">屆滿示例：592,000 × 1.06 = <b>627,520</b><small>須扣除已申領之各項保險金；詳細給付依保單條款</small></div>
+      <div class="clz-return">屆滿 95 歲：標準保費 30,000 × 20 年 × 1.06 = <b>636,000</b><small>須扣除已申領之各項保險金；詳細給付依保單條款</small></div>
     </article>
   </div>
   <div class="clz-insight animate-line" style="--i:2"><b>一句話結論</b> 儲蓄處理確定需求；保險處理可能突然發生、且金額龐大的不確定風險。</div>
@@ -318,10 +321,10 @@ requestAnimationFrame(triggerActiveChart);
 </section>
 
 <!-- ═══════════════════════════════
-     Slide 10 · CLZ 理賠時間軸圖
+     Slide 10 · CIA 理賠時間軸圖
 ════════════════════════════════ -->
 <section class="slide p10-image-slide">
-  <img class="p10-timeline-image" src="p10-timeline-clz.png" alt="CLZ 男性理賠與保費豁免時間軸">
+  <img class="p10-timeline-image" src="p10-timeline-cia.png" alt="CIA 男性理賠與保費豁免時間軸">
   <div class="slide-pg">10 / 15</div>
 </section>
 
@@ -416,11 +419,11 @@ requestAnimationFrame(triggerActiveChart);
 
 <!-- ═══ Slide 14 · 特定癌症 +50% 對照 ═══ -->
 <section class="slide cc-plus-slide">
-  <div class="cc-plus-kicker">CLX × CLZ｜條款重點一頁看懂</div>
+  <div class="cc-plus-kicker">CIB × CIA｜條款重點一頁看懂</div>
   <div class="cc-plus-hero">
     <div>
       <h2>哪些特定癌症，會<span>再加 50%</span>？</h2>
-      <p>第 6 保單年度起，首次罹患下列癌症（重度），除癌症（重度）保險金外，另給付基本保額 50%。</p>
+      <p>首次罹患下列癌症（重度），除癌症（重度）保險金外另給付：第 2 年 10%、第 3 年 20%、第 4 年 30%、第 5 年 40%，第 6 保單年度起為基本保額 50%。</p>
     </div>
     <div class="cc-plus-seal" aria-label="額外給付基本保額百分之五十">
       <strong>+50%</strong>
@@ -431,8 +434,8 @@ requestAnimationFrame(triggerActiveChart);
   <div class="cc-plus-panels">
     <article class="cc-plus-panel female">
       <header>
-        <div><span class="cc-plus-gender">女性 CLX</span><strong>11 項特定癌症</strong></div>
-        <b>第 6 年起加碼</b>
+        <div><span class="cc-plus-gender">女性 CIB</span><strong>11 項特定癌症</strong></div>
+        <b>第 2 年起加碼・第 6 年起 50%</b>
       </header>
       <div class="cc-plus-list">
         <div><b>C43</b><span>皮膚惡性黑色素瘤</span></div>
@@ -451,8 +454,8 @@ requestAnimationFrame(triggerActiveChart);
 
     <article class="cc-plus-panel male">
       <header>
-        <div><span class="cc-plus-gender">男性 CLZ</span><strong>9 項特定癌症</strong></div>
-        <b>第 6 年起加碼</b>
+        <div><span class="cc-plus-gender">男性 CIA</span><strong>9 項特定癌症</strong></div>
+        <b>第 2 年起加碼・第 6 年起 50%</b>
       </header>
       <div class="cc-plus-list">
         <div><b>C18</b><span>結腸惡性腫瘤</span></div>
@@ -478,10 +481,10 @@ requestAnimationFrame(triggerActiveChart);
 <div class="cc-top">
   <h2>保費試算</h2>
   <div class="cc-product-switch" role="group" aria-label="切換試算商品">
-    <button type="button" class="cc-product-btn" data-product="CLX" onclick="setCalcProduct('CLX')">女性 CLX</button>
-    <button type="button" class="cc-product-btn on" data-product="CLZ" onclick="setCalcProduct('CLZ')">男性 CLZ</button>
+    <button type="button" class="cc-product-btn" data-product="CIB" onclick="setCalcProduct('CIB')">女性 CIB</button>
+    <button type="button" class="cc-product-btn on" data-product="CIA" onclick="setCalcProduct('CIA')">男性 CIA</button>
   </div>
-  <span class="cc-chip" id="cc-product-chip">CLZ 官方費率・男性專屬</span>
+  <span class="cc-chip" id="cc-product-chip">CIA 官方費率・男性專屬</span>
 </div>
 
 <div class="cc-body">
@@ -493,7 +496,7 @@ requestAnimationFrame(triggerActiveChart);
       <div class="cc-field">
         <label>出生日期 <span class="cc-label-sub">民國年</span></label>
         <div class="cc-roc-row">
-          <input type="number" class="cc-roc-y" id="cc-roc-y" placeholder="年" min="40" max="114"
+          <input type="number" class="cc-roc-y" id="cc-roc-y" placeholder="年" min="40" max="115"
                  oninput="clzROC()" onchange="clzROC()">
           <span class="cc-roc-sep">年</span>
           <input type="number" class="cc-roc-md" id="cc-roc-m" placeholder="月" min="1" max="12"
@@ -503,15 +506,15 @@ requestAnimationFrame(triggerActiveChart);
                  oninput="clzROC()" onchange="clzROC()">
           <span class="cc-roc-sep">日</span>
         </div>
-        <div class="cc-age-tag" id="cc-age-tag">保險年齡：<span id="cc-age-num">—</span> 歲</div>
+        <div class="cc-age-tag" id="cc-age-tag">保險年齡：<span id="cc-age-num">—</span> 歲<span id="cc-age-warn"></span></div>
       </div>
 
       <div class="cc-field">
-        <label>保險金額 <span class="cc-label-sub">50～300 萬・10萬單位</span></label>
+        <label>保險金額 <span class="cc-label-sub">50～500 萬・10萬單位</span></label>
         <div class="cc-cov-wrap">
-          <input type="range" class="cc-cov-range" id="cc-cov-range" min="50" max="300" step="50" value="100"
+          <input type="range" class="cc-cov-range" id="cc-cov-range" min="50" max="500" step="10" value="100"
                  oninput="syncCov(this.value)">
-          <input type="number" class="cc-cov-num" id="cc-cov-num" min="50" max="300" step="50" value="100"
+          <input type="number" class="cc-cov-num" id="cc-cov-num" min="50" max="500" step="10" value="100"
                  onchange="syncCovNum(this.value)">
           <span>萬</span>
         </div>
@@ -520,8 +523,9 @@ requestAnimationFrame(triggerActiveChart);
       <div class="cc-field">
         <label>繳費年期</label>
         <div class="cc-btn-row" id="grp-per">
-          <button class="cc-btn on" id="btn10yr" onclick="clzSet('per',10,this)">10 年繳</button>
-          <button class="cc-btn" id="btn20yr" onclick="clzSet('per',20,this)">20 年繳</button>
+          <button class="cc-btn on" data-per="10" onclick="clzSet('per',10,this)">10 年繳</button>
+          <button class="cc-btn" data-per="20" onclick="clzSet('per',20,this)">20 年繳</button>
+          <button class="cc-btn" data-per="30" onclick="clzSet('per',30,this)">30 年繳</button>
         </div>
       </div>
 
@@ -538,11 +542,11 @@ requestAnimationFrame(triggerActiveChart);
       <div class="cc-field">
         <label class="cc-chk-label">
           <input type="checkbox" id="cc-discount" onchange="clzCalc()">
-          <span>健康管理折扣（每年健康檢查享續年度 1% 折扣）</span>
+          <span>健康管理折扣（18 歲起，每年健康檢查享續年度 1% 折扣）</span>
         </label>
-        <label class="cc-chk-label" id="cc-pay-discount-wrap" style="display:none;margin-top:.35em;">
+        <label class="cc-chk-label" id="cc-pay-discount-wrap" style="margin-top:.35em;">
           <input type="checkbox" id="cc-pay-discount" checked onchange="clzCalc()">
-          <span>繳費方式折扣（年繳 −1%，預設勾選）</span>
+          <span>繳費方式折扣 −1%（匯款、轉帳、富邦信用卡、自行繳費）</span>
         </label>
       </div>
 
@@ -568,10 +572,10 @@ requestAnimationFrame(triggerActiveChart);
           <div class="cc-hero-unit">元</div>
         </div>
         <div class="cc-hero-item accent">
-          <div class="cc-hero-lbl">屆滿 89 歲生存領回</div>
+          <div class="cc-hero-lbl">屆滿 95 歲生存領回</div>
           <div class="cc-hero-num gold" id="cc-maturity">—</div>
           <div class="cc-hero-unit">元</div>
-          <div class="cc-hero-sub">總保費 × 1.06</div>
+          <div class="cc-hero-sub">總保費 × 1.06，須扣除已申領保險金</div>
         </div>
       </div>
       <div class="cc-freq-note" id="cc-freq-note"></div>
@@ -589,7 +593,7 @@ requestAnimationFrame(triggerActiveChart);
         <div class="cc-card red">
           <div>
             <div class="cc-card-label">癌症（重度）保險金</div>
-            <div class="cc-card-note">第 2 年起確診，一次給付全額保額</div>
+            <div class="cc-card-note" id="cc-heavy-note">第 2 年起確診，一次給付全額保額</div>
           </div>
           <div class="cc-card-bottom">
             <div>
@@ -632,7 +636,7 @@ requestAnimationFrame(triggerActiveChart);
         <div class="cc-card teal">
           <div>
             <div class="cc-card-label">特定傷病保險金</div>
-            <div class="cc-card-note" id="cc-disease-note">主動脈手術／嚴重肝硬化，保額 10%，第 2 年起</div>
+            <div class="cc-card-note" id="cc-disease-note">嚴重頭部創傷／嚴重第三度燒燙傷，保額 10%，限一次</div>
           </div>
           <div class="cc-card-bottom">
             <div>
@@ -659,7 +663,7 @@ requestAnimationFrame(triggerActiveChart);
           <div class="cc-waiver-row">
             <div>
               <div class="cc-card-label">豁免後續保費</div>
-              <div class="cc-card-note">確診首次重度癌症或 1～6 級失能，後續各期保費全數豁免，保障繼續有效至 89 歲</div>
+              <div class="cc-card-note">確診首次重度癌症或 1～6 級失能，後續各期保費全數豁免，保障繼續有效至 95 歲</div>
             </div>
             <div class="cc-waiver-tag">自動豁免</div>
           </div>
@@ -668,18 +672,16 @@ requestAnimationFrame(triggerActiveChart);
       </div>
     </div>
 
-    <div class="cc-note-s" id="cc-source-note">
-      ＊依富邦人壽 CLZ 官方費率表（男性），實際保費以核保結果為準。保險年齡：足歲餘數超過6個月加計1歲。投保年齡：10年繳18～60歲，20年繳18～50歲。
-    </div>
+    <div class="cc-note-s" id="cc-source-note"></div>
   </div>
 
 </div>
 <div class="cc-cancer-modal" id="cc-cancer-modal" hidden>
   <div class="cc-cancer-dialog" role="dialog" aria-modal="true" aria-labelledby="cc-cancer-title">
     <button type="button" class="cc-cancer-close" onclick="closeCancerList()" aria-label="關閉完整清單">×</button>
-    <div class="cc-cancer-kicker" id="cc-cancer-kicker">CLZ｜男性專屬</div>
+    <div class="cc-cancer-kicker" id="cc-cancer-kicker">CIA｜男性專屬</div>
     <h3 id="cc-cancer-title">多 50% 的 9 項特定癌症</h3>
-    <p>第 6 保單年度起，首次罹患下列癌症（重度），除基本保額外再給付 50% 基本保額。</p>
+    <p>首次罹患下列癌症（重度），除癌症（重度）保險金外再加碼：第 2 年 10%，逐年加 10%，第 6 保單年度起 50% 基本保額。</p>
     <div class="cc-cancer-grid" id="cc-cancer-grid"></div>
     <small>正式認定仍以保單條款與 ICD-10-CM 編碼為準。</small>
   </div>
@@ -701,7 +703,7 @@ requestAnimationFrame(triggerActiveChart);
   <button onclick="toggleMode()" title="投影片 ↔ 捲動">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
   </button>
-  <button onclick="downloadFullDeckPDF('CLZ')" title="下載整份 PDF（15頁）">
+  <button onclick="downloadFullDeckPDF('CIA')" title="下載整份 PDF（15頁）">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5"/><path d="M5 21h14a2 2 0 002-2v-3M3 16v3a2 2 0 002 2"/></svg>
   </button>
   <button onclick="toggleGrid()" title="光桌一覽 G">
@@ -716,6 +718,8 @@ requestAnimationFrame(triggerActiveChart);
 <script src="assets/vendor/html2canvas.min.js"></script>
 <script src="assets/vendor/jspdf.umd.min.js"></script>
 <script src="pdf-export.js"></script>
-<script src="main.js"></script>
+<script src="calc.js?v=20261222c"></script>
+<script src="main.js?v=20261222f"></script>
+<script>setCalcProduct('CIA');</script>
 </body>
 </html>

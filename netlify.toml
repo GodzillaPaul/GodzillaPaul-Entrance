@@ -2,6 +2,19 @@
   publish = "."
   functions = "netlify/functions"
 
+# 舊商品頁網址轉到新商品：CLX→CIB、CLZ→CIA（登入檢查仍由下方規則處理）。
+[[redirects]]
+  from = "/catalog/products/clx/*"
+  to = "/catalog/products/cib/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/catalog/products/clz/*"
+  to = "/catalog/products/cia/:splat"
+  status = 301
+  force = true
+
 # 已具有 member 角色的 Identity 使用者，才可讀取整個 Catalog 目錄。
 [[redirects]]
   from = "/catalog"

@@ -81,7 +81,7 @@
 
 // Keep the product return links correct both inside Catalog and as a standalone ZIP.
 function gpCatalogNavigate(event,target){
-  const embedded=/\/products\/(clz|clx)\//i.test(location.pathname);
+  const embedded=/\/products\/(cia|cib)\//i.test(location.pathname);
   if(embedded)return true;
   event.preventDefault();
   const fallback=target==='products'

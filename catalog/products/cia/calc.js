@@ -117,7 +117,7 @@ function clzSet(key,val,btn){
 }
 function syncCov(v){ ccEl('cc-cov-num').value=v; clzCalc(); }
 function syncCovNum(v){
-  const cov=Math.min(500,Math.max(50,Math.round(parseFloat(v)/10)*10||100));
+  const cov=Math.min(500,Math.max(50,Math.round(parseFloat(v)/10)*10||120));
   ccEl('cc-cov-num').value=cov;
   ccEl('cc-cov-range').value=cov;
   clzCalc();
@@ -145,7 +145,7 @@ function clzCalc(){
   tag.classList.toggle('cc-age-err',age!==null&&!rate);
   ccText('cc-age-num',age===null?'—':age);
   ccText('cc-age-warn',rate?'':'（超出投保範圍）');
-  const cov=parseInt(ccEl('cc-cov-num').value)||100;
+  const cov=parseInt(ccEl('cc-cov-num').value)||120;
   ccText('cc-specific-display',ccWan(cov*1.5));
   if(!rate){ resultBox.classList.remove('vis'); return; }
 

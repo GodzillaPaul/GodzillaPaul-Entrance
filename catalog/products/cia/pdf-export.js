@@ -22,7 +22,7 @@
       .pdf-export-card{width:min(420px,84vw);padding:30px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:#073849;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.38)}
       .pdf-export-card strong,.pdf-export-card span,.pdf-export-card small{display:block}.pdf-export-card strong{font-size:22px}.pdf-export-card span{margin-top:12px;color:#6ee7df;font-size:16px;font-weight:700}.pdf-export-card small{margin-top:8px;color:rgba(255,255,255,.62)}
       .pdf-export-spinner{width:42px;height:42px;margin:0 auto 18px;border:4px solid rgba(255,255,255,.18);border-top-color:#47d7cf;border-radius:50%;animation:pdfspin .8s linear infinite}@keyframes pdfspin{to{transform:rotate(360deg)}}
-      .pdf-capture-slide{display:flex!important;position:fixed!important;inset:auto!important;left:0!important;top:0!important;width:${WIDTH}px!important;height:${HEIGHT}px!important;min-height:${HEIGHT}px!important;z-index:999999!important;transform:none!important}
+      .pdf-capture-slide{display:flex!important;position:fixed!important;inset:auto!important;left:0!important;top:0!important;width:${WIDTH}px!important;height:${HEIGHT}px!important;min-height:${HEIGHT}px!important;z-index:999999!important;transform:none!important;font-size:20px!important}
       .pdf-capture-slide .animate-line{opacity:1!important;animation:none!important;transform:none!important}
       .pdf-capture-slide .clz-time-track article,.pdf-capture-slide .clz-waiver-span{opacity:1!important;filter:none!important}
     `;
@@ -34,6 +34,14 @@
     const images=[...slide.querySelectorAll('img')];
     await Promise.all(images.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});})));
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    // 圖表先關掉動畫並重畫，否則擷取時會是空白
+    if(window.Chart&&Chart.getChart){
+      const charts=[...slide.querySelectorAll('canvas')].map(c=>Chart.getChart(c)).filter(Boolean);
+      for(let pass=0;pass<2&&charts.length;pass++){
+        charts.forEach(chart=>{if(chart.__anim===undefined)chart.__anim=chart.options.animation;chart.stop();chart.options.animation=false;chart.resize();chart.reset();chart.update('none');chart.draw();});
+        await new Promise(resolve=>setTimeout(resolve,80));
+      }
+    }
   }
 
   window.downloadFullDeckPDF=async function(productCode){
@@ -70,6 +78,7 @@
       console.error(error);
       alert(error&&error.message?error.message:'PDF 匯出失敗，請重新整理後再試。');
     }finally{
+      if(window.Chart)Object.values(Chart.instances).forEach(chart=>{if(chart.__anim!==undefined){chart.options.animation=chart.__anim;delete chart.__anim;}});
       slides.forEach((slide,i)=>{slide.classList.remove('pdf-capture-slide');if(originalStyles[i]===null)slide.removeAttribute('style');else slide.setAttribute('style',originalStyles[i]);});
       document.documentElement.className=originalHtmlClass;
       mask.style.display='none';

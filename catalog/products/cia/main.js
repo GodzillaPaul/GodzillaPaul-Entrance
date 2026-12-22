@@ -46,7 +46,7 @@ function triggerActiveChart(){
   const canvases=[...active.querySelectorAll('canvas')];
   Object.values(Chart.instances).forEach(chart=>{
     if(canvases.includes(chart.canvas)){
-      try{chart.reset(); chart.update();}catch(e){}
+      try{chart.resize(); chart.reset(); chart.update();}catch(e){}
     }
   });
 }
@@ -70,6 +70,7 @@ function render(){
   }else{
     slides.forEach(s=>{s.style.position='relative';s.style.display='flex';});
   }
+  document.body.classList.toggle('on-dark',mode==='slide'&&slides[current].matches('.cover,.closing'));
   counter.textContent=(current+1)+' / '+slides.length;
   requestAnimationFrame(triggerActiveChart);
 }
@@ -146,119 +147,51 @@ Chart.defaults.font.family="'Noto Sans TC',sans-serif";
 
 // Slide 02: NHI重大傷病表格版，無圖表初始化
 
-// Slide 03: 台灣人口
-const popColors=['#5b9bd5','#5b9bd5','#5b9bd5','#5b9bd5','#30DAA2','#5b9bd5','#E03E57','#E03E57','#E03E57','#E03E57'];
+// 圖表字級跟著圖寬縮放，投影、PDF 與手機都清楚
+const chartFont=(k=1)=>ctx=>({size:Math.max(9,ctx.chart.width*.0135*k),weight:700});
+const valueLabels=(fmt,pick)=>({
+  afterDatasetsDraw(chart){
+    const ctx=chart.ctx,size=Math.max(9,chart.width*(chart.config.type==='line'?.023:.0155));
+    chart.getDatasetMeta(0).data.forEach((el,i)=>{
+      const last=chart.data.labels.length-1;if(chart.width<500&&i!==0&&i!==last)return; // 手機只標頭尾，避免數字重疊
+      ctx.save();ctx.textAlign='center';ctx.fillStyle=pick(i)?'#D8291F':'#33475A';
+      ctx.font=`${pick(i)?900:700} ${pick(i)?size*1.25:size}px 'Noto Sans TC'`;
+      const y=el.y-size*(chart.config.type==='line'?1.25:.75),t=fmt(chart.data.datasets[0].data[i]);
+      ctx.lineJoin='round';ctx.lineWidth=size*.35;ctx.strokeStyle='#fff';ctx.strokeText(t,el.x,y);ctx.fillText(t,el.x,y);ctx.restore();
+    });
+  }
+});
+
+// Slide 03: 台灣年底人口（內政部戶政司，各年 12 月底）
 new Chart(document.getElementById('chart-pop'),{
-  type:'bar',
-  data:{
-    labels:['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
-    datasets:[{
-      label:'台灣人口數（萬人）',
-      data:[2352,2357,2358,2360,2356,2338,2319,2317,2312,2305],
-      backgroundColor:popColors,borderRadius:4,
-    }]
-  },
-  options:{
-    responsive:true,maintainAspectRatio:false,
+  type:'line',
+  data:{labels:['2019','2020','2021','2022','2023','2024','2025'],datasets:[{
+    label:'年底人口',data:[2360.3,2356.1,2337.5,2326.5,2342.0,2340.0,2329.9],
+    borderColor:'#1F4E7C',borderWidth:4,tension:.25,fill:true,backgroundColor:'#E9F0F7',
+    pointRadius:6,pointBackgroundColor:ctx=>ctx.dataIndex===6?'#D8291F':'#1F4E7C',pointBorderColor:'#fff',pointBorderWidth:2
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:8,left:18,right:28}},
     plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.parsed.y.toLocaleString()+' 萬人'}}},
-    scales:{
-      y:{beginAtZero:false,min:2295,max:2370,ticks:{callback:v=>v+'萬',font:{size:nhiFontSize}},grid:{color:'rgba(0,0,0,0.05)'}},
-      x:{ticks:{font:{size:nhiFontSize}}}
-    },
-    animation:{duration:900,easing:'easeOutQuart'}
-  },
-  plugins:[{
-    afterDatasetsDraw(chart){
-      const ctx=chart.ctx;
-      chart.data.datasets.forEach((ds,di)=>{
-        chart.getDatasetMeta(di).data.forEach((bar,i)=>{
-          ctx.save();ctx.fillStyle='#444';ctx.font=`bold ${nhiFontSize}px 'Noto Sans TC'`;
-          ctx.textAlign='center';
-          ctx.fillText(ds.data[i].toLocaleString(),bar.x,bar.y-5);
-          ctx.restore();
-        });
-      });
-    }
-  }]
+    scales:{y:{min:2310,max:2370,ticks:{stepSize:20,font:chartFont(1.25),callback:v=>v.toLocaleString()},grid:{color:'rgba(0,0,0,.06)'}},x:{offset:true,ticks:{font:chartFont(1.55)},grid:{display:false}}},
+    animation:{duration:900,easing:'easeOutQuart'}},
+  plugins:[valueLabels(v=>v.toLocaleString('en-US',{minimumFractionDigits:1}),i=>i===6)]
 });
 
-// Slide 04: 男女人口
-new Chart(document.getElementById('chart-gender'),{
-  type:'bar',
-  data:{
-    labels:['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
-    datasets:[
-      {label:'男性人口數',data:[1174,1177,1178,1180,1178,1170,1160,1158,1155,1150],backgroundColor:'rgba(91,155,213,0.85)',borderRadius:3},
-      {label:'女性人口數',data:[1178,1180,1180,1180,1178,1168,1159,1159,1157,1155],backgroundColor:'rgba(244,164,96,0.85)',borderRadius:3}
-    ]
-  },
-  options:{
-    responsive:true,maintainAspectRatio:false,
-    plugins:{
-      legend:{position:'top',labels:{font:{size:nhiFontSize},padding:12}},
-      tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y.toLocaleString()+' 萬人'}}
-    },
-    scales:{
-      y:{beginAtZero:false,min:1140,max:1195,ticks:{callback:v=>v+'萬',font:{size:nhiFontSize}},grid:{color:'rgba(0,0,0,0.05)'}},
-      x:{ticks:{font:{size:nhiFontSize}}}
-    },
-    animation:{duration:900,easing:'easeOutQuart'}
-  },
-  plugins:[{
-    afterDatasetsDraw(chart){
-      const ctx=chart.ctx;
-      const fs=Math.max(10,nhiFontSize-1);
-      chart.data.datasets.forEach((ds,di)=>{
-        chart.getDatasetMeta(di).data.forEach((bar,i)=>{
-          ctx.save();
-          ctx.fillStyle=di===0?'#1a5276':'#7d4000';
-          ctx.font=`bold ${fs}px 'Noto Sans TC'`;
-          ctx.textAlign='center';
-          ctx.fillText(ds.data[i].toLocaleString(),bar.x,bar.y-(di===0?10:22));
-          ctx.restore();
-        });
-      });
-    }
-  }]
-});
-
-// Slide 05: 男性罹癌
-const cancerColors=['#5b9bd5','#5b9bd5','#5b9bd5','#5b9bd5','#5b9bd5','#5b9bd5','#5b9bd5','#5b9bd5','#FF8933','#E03E57'];
+// Slide 04: 男性新確診癌症人數（縱軸從 0 開始）
 new Chart(document.getElementById('chart-cancer'),{
   type:'bar',
-  data:{
-    labels:['2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'],
-    datasets:[{
-      label:'男性罹癌人數',
-      data:[58515,59878,59433,61117,62279,63285,63893,63723,67299,71244],
-      backgroundColor:cancerColors,borderRadius:4,
-    }]
-  },
-  options:{
-    responsive:true,maintainAspectRatio:false,
+  data:{labels:['2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'],datasets:[{
+    label:'男性罹癌人數',data:[58515,59878,59433,61117,62279,63285,63893,63723,67299,71244],
+    backgroundColor:ctx=>ctx.dataIndex===9?'#D8291F':'#5F8AB3',borderRadius:5,maxBarThickness:90
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:8,right:14}},
     plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.parsed.y.toLocaleString()+' 人'}}},
-    scales:{
-      y:{beginAtZero:false,min:55000,ticks:{callback:v=>v.toLocaleString(),font:{size:nhiFontSize}},grid:{color:'rgba(0,0,0,0.05)'}},
-      x:{ticks:{font:{size:nhiFontSize}}}
-    },
-    animation:{duration:900,easing:'easeOutQuart'}
-  },
-  plugins:[{
-    afterDatasetsDraw(chart){
-      const ctx=chart.ctx;
-      chart.data.datasets.forEach((ds,di)=>{
-        chart.getDatasetMeta(di).data.forEach((bar,i)=>{
-          ctx.save();ctx.fillStyle='#333';ctx.font=`bold ${nhiFontSize}px 'Noto Sans TC'`;
-          ctx.textAlign='center';
-          ctx.fillText(ds.data[i].toLocaleString(),bar.x,bar.y-5);
-          ctx.restore();
-        });
-      });
-    }
-  }]
+    scales:{y:{beginAtZero:true,max:80000,ticks:{stepSize:20000,font:chartFont(.75),callback:v=>v.toLocaleString()},grid:{color:'rgba(0,0,0,.06)'}},x:{ticks:{font:chartFont(.9)},grid:{display:false}}},
+    animation:{duration:900,easing:'easeOutQuart'}},
+  plugins:[valueLabels(v=>v.toLocaleString(),i=>i===9)]
 });
 
-// Slide 07: 年齡罹癌圓餅：50–64 歲為主角（紅色、拉出、轉到右側對準說明卡）
+// Slide 06: 年齡罹癌圓餅：50–64 歲為主角（紅色、拉出、轉到右側對準說明卡）
 new Chart(document.getElementById('chart-pie'),{
   type:'doughnut',
   data:{
@@ -300,28 +233,3 @@ new Chart(document.getElementById('chart-pie'),{
     }
   }]
 });
-
-// P10｜逐步播放理賠故事（預設完整顯示，方便列印與靜態閱讀）
-let _clzStoryStep=0;
-function clzTimelineStep(){
-  const track=document.getElementById('clz-time-track');
-  const label=document.getElementById('clz-story-btn-label');
-  if(!track||!label)return;
-  _clzStoryStep=_clzStoryStep>=5?1:_clzStoryStep+1;
-  for(let i=1;i<=5;i++)track.classList.remove('story-step-'+i);
-  track.classList.add('story-step-'+_clzStoryStep);
-  label.textContent=_clzStoryStep===5?'重新播放':'下一個節點';
-}
-
-// P11｜點擊切換療法總覽與費用明細
-function clzTherapyTab(name,button){
-  document.querySelectorAll('.clz-therapy-tabs button').forEach(el=>{
-    el.classList.remove('active');
-    el.setAttribute('aria-selected','false');
-  });
-  document.querySelectorAll('.clz-therapy-panel').forEach(el=>el.classList.remove('active'));
-  button.classList.add('active');
-  button.setAttribute('aria-selected','true');
-  const panel=document.getElementById('therapy-panel-'+name);
-  if(panel)panel.classList.add('active');
-}

@@ -9,7 +9,8 @@
 requestAnimationFrame(triggerActiveChart);
 </script>
 <link rel="stylesheet" href="style.css?v=23">
-<link rel="stylesheet" href="presentation.css?v=20261222f">
+<link rel="stylesheet" href="presentation.css?v=20261222r">
+<link rel="stylesheet" href="deck-theme.css?v=20261222r">
 <!-- GodzillaPaul favicon / app icons -->
 <link rel="icon" href="../../../login-assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="../../../login-assets/favicon-16x16.png">
@@ -19,7 +20,7 @@ requestAnimationFrame(triggerActiveChart);
 <link rel="manifest" href="../../../login-assets/site.webmanifest">
 <meta name="msapplication-config" content="../../../login-assets/browserconfig.xml">
 </head>
-<body>
+<body data-deck="cib">
 <!-- ▼ GP 品牌角落（固定於左上角，覆蓋所有投影片）▼ -->
 <style>
 .gp-corner-fixed{
@@ -100,12 +101,17 @@ requestAnimationFrame(triggerActiveChart);
 <!-- ═══════════════════════════════
      Slide 01 · Cover（封面）
 ════════════════════════════════ -->
-<section class="slide cover pdf-full-slide pdf-clean">
+<section class="slide cover pdf-full-slide pdf-clean x-cover">
 <img alt="女性專屬癌症險封面" src="img1.jpg"/>
+<div class="x-cover-panel">
+<div class="x-cover-tag">CIB｜女性專屬</div>
+<h1>真馨守護</h1>
+<div class="x-cover-type">防癌終身健康保險</div>
+<p>生病時，<br>你有多少選擇？</p>
+<div class="x-cover-meta">富邦人壽｜10／20／30 年繳｜保障至 95 歲</div>
+</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 02 · 重大傷病統計
-════════════════════════════════ -->
+
 <section class="slide v20-ci">
   <div class="v20-grid">
 
@@ -163,15 +169,15 @@ requestAnimationFrame(triggerActiveChart);
             <line x1="36" y1="170" x2="500" y2="170" stroke="rgba(15,88,110,.16)" stroke-width="2"/>
             <line x1="36" y1="105" x2="500" y2="105" stroke="rgba(15,88,110,.10)" stroke-width="1"/>
             <line x1="36" y1="40"  x2="500" y2="40"  stroke="rgba(15,88,110,.10)" stroke-width="1"/>
-            <polyline class="v20-trend-line" points="36,164 113,146 190,123 267,102 344,71 421,43 500,22"/>
+            <polyline class="v20-trend-line" fill="none" stroke="#c93246" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" points="36,164 113,146 190,123 267,102 344,71 421,43 500,22"/>
             <g>
-              <circle class="v20-trend-dot" cx="36"  cy="164" r="6"/><text class="v20-trend-label" x="36"  y="194" text-anchor="middle">109/4</text><text class="v20-trend-num" x="36" y="153" text-anchor="middle">41.2萬</text>
-              <circle class="v20-trend-dot" cx="113" cy="146" r="5"/><text class="v20-trend-label" x="113" y="194" text-anchor="middle">110/4</text>
-              <circle class="v20-trend-dot" cx="190" cy="123" r="5"/><text class="v20-trend-label" x="190" y="194" text-anchor="middle">111/4</text>
-              <circle class="v20-trend-dot" cx="267" cy="102" r="5"/><text class="v20-trend-label" x="267" y="194" text-anchor="middle">112/4</text>
-              <circle class="v20-trend-dot" cx="344" cy="71"  r="5"/><text class="v20-trend-label" x="344" y="194" text-anchor="middle">113/4</text>
-              <circle class="v20-trend-dot" cx="421" cy="43"  r="5"/><text class="v20-trend-label" x="421" y="194" text-anchor="middle">114/4</text>
-              <circle class="v20-trend-dot" cx="500" cy="22"  r="6"/><text class="v20-trend-label" x="500" y="194" text-anchor="middle">115/2</text><text class="v20-trend-num" x="500" y="13" text-anchor="middle">50.9萬</text>
+              <circle class="v20-trend-dot" fill="#fff" stroke="#c93246" stroke-width="3.2" cx="36"  cy="164" r="6"/><text class="v20-trend-label" font-size="11" font-family="Noto Sans TC, sans-serif" font-weight="700" fill="#52687a" x="36"  y="194" text-anchor="middle">109/4</text><text class="v20-trend-num" font-size="14" font-family="Noto Sans TC, sans-serif" font-weight="900" fill="#c93246" x="36" y="153" text-anchor="middle">41.2萬</text>
+              <circle class="v20-trend-dot" fill="#fff" stroke="#c93246" stroke-width="3.2" cx="113" cy="146" r="5"/><text class="v20-trend-label" font-size="11" font-family="Noto Sans TC, sans-serif" font-weight="700" fill="#52687a" x="113" y="194" text-anchor="middle">110/4</text>
+              <circle class="v20-trend-dot" fill="#fff" stroke="#c93246" stroke-width="3.2" cx="190" cy="123" r="5"/><text class="v20-trend-label" font-size="11" font-family="Noto Sans TC, sans-serif" font-weight="700" fill="#52687a" x="190" y="194" text-anchor="middle">111/4</text>
+              <circle class="v20-trend-dot" fill="#fff" stroke="#c93246" stroke-width="3.2" cx="267" cy="102" r="5"/><text class="v20-trend-label" font-size="11" font-family="Noto Sans TC, sans-serif" font-weight="700" fill="#52687a" x="267" y="194" text-anchor="middle">112/4</text>
+              <circle class="v20-trend-dot" fill="#fff" stroke="#c93246" stroke-width="3.2" cx="344" cy="71"  r="5"/><text class="v20-trend-label" font-size="11" font-family="Noto Sans TC, sans-serif" font-weight="700" fill="#52687a" x="344" y="194" text-anchor="middle">113/4</text>
+              <circle class="v20-trend-dot" fill="#fff" stroke="#c93246" stroke-width="3.2" cx="421" cy="43"  r="5"/><text class="v20-trend-label" font-size="11" font-family="Noto Sans TC, sans-serif" font-weight="700" fill="#52687a" x="421" y="194" text-anchor="middle">114/4</text>
+              <circle class="v20-trend-dot" fill="#fff" stroke="#c93246" stroke-width="3.2" cx="500" cy="22"  r="6"/><text class="v20-trend-label" font-size="11" font-family="Noto Sans TC, sans-serif" font-weight="700" fill="#52687a" x="500" y="194" text-anchor="middle">115/2</text><text class="v20-trend-num" font-size="14" font-family="Noto Sans TC, sans-serif" font-weight="900" fill="#c93246" x="500" y="13" text-anchor="middle">50.9萬</text>
             </g>
           </svg>
         </div>
@@ -179,10 +185,10 @@ requestAnimationFrame(triggerActiveChart);
 
       <div class="v20-donut-card">
         <div class="v20-donut-main">
-          <div class="v20-donut"></div>
+          <div class="v20-donut"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="41.5" fill="none" stroke="#dce8ef" stroke-width="17"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="#c93246" stroke-width="17" stroke-dasharray="121.77 260.75" transform="rotate(-90 50 50)"/></svg></div>
           <div class="v20-donut-center">
             <div class="pct">46.7%</div>
-            <div class="txt">癌症占重大傷病卡數</div>
+            <div class="txt">癌症占比</div>
           </div>
         </div>
         <div class="v20-keynote">
@@ -195,70 +201,40 @@ requestAnimationFrame(triggerActiveChart);
   </div>
 
   <div class="v20-source">資料來源：全民健康保險重大傷病證明有效領證統計表</div>
-  <div class="slide-pg">02 / 15</div>
+  <div class="slide-pg">02 / 14</div>
 </section>
-<section class="slide">
-<h2 class="animate-line" style="--i:0">近十年台灣人口數</h2>
-<div class="danger-pill animate-line" style="--i:1"># 人口數量進入<strong>負成長</strong>，即將跌破 2,300 萬人</div>
-<div class="teal-header animate-line" style="--i:2">近十年平均人口數：2,337 萬人</div>
-<div class="chart-wrap animate-line" style="--i:3">
-<canvas id="chart-pop"></canvas>
-</div>
-<div class="slide-sig"><span class="dot"></span>真馨守護 CIB</div>
-<div class="slide-pg">03 / 15</div>
+
+<section class="slide x-slide">
+<h2 class="animate-line" style="--i:0">人口變少也變老，生病時誰來照顧你？</h2>
+<div class="x-lead animate-line" style="--i:1">不是少男少女，是少了人照顧你</div>
+<div class="x-pop animate-line" style="--i:2">
+<div class="x-panel"><div class="x-panel-title">台灣年底人口數（萬人）<small>縱軸未從 0 開始</small></div><div class="x-canvas"><canvas id="chart-pop" role="img" aria-label="台灣年底人口：2019 年 2,360.3 萬人，2025 年 2,329.9 萬人"></canvas></div></div>
+<div class="x-stats">
+<div class="x-stat"><b>少 30.4 萬人</b><span>2019 年底到 2025 年底<br>2,360.3 萬 → 2,329.9 萬</span></div>
+<div class="x-stat risk"><b>每 5 人有 1 人</b><span>已滿 65 歲<br>2025 年底占總人口 20.06%</span></div>
+<div class="x-stat dark"><b>照顧人手變少</b><span>治療期間的看護與收入，要靠自己先準備</span></div>
+</div></div>
+<div class="x-src">資料來源：內政部戶政司，各年 12 月底戶籍登記人口</div>
+<div class="slide-pg">03 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 04 · 男女人口數
-════════════════════════════════ -->
-<section class="slide">
-<h2 class="animate-line" style="--i:0">近十年台灣男女人口數</h2>
-<div class="danger-pill animate-line" style="--i:1"># 不是少男少女，是少了人照顧你</div>
-<div class="teal-header animate-line" style="--i:2">近五年女性平均人口數：1,168.8 萬人</div>
-<div class="chart-wrap animate-line" style="--i:3">
-<canvas id="chart-gender"></canvas>
-</div>
-<div class="slide-sig"><span class="dot"></span>真馨守護 CIB</div>
-<div class="slide-pg">04 / 15</div>
+
+<section class="slide x-slide">
+<h2 class="animate-line" style="--i:0">女性罹癌人數，9 年增加 <span class="x-red">43%</span></h2>
+<div class="x-lead animate-line" style="--i:1">2014 年 46,750 人 → 2023 年 66,807 人，一年多出 20,057 位新確診者</div>
+<div class="x-panel x-grow animate-line" style="--i:2"><div class="x-panel-title">每年新確診女性癌症人數</div><div class="x-canvas"><canvas id="chart-cancer" role="img" aria-label="女性每年新確診癌症人數，2014 年 46,750 人，2023 年 66,807 人"></canvas></div></div>
+<div class="x-src">資料來源：衛生福利部國民健康署癌症登記；2023 年為 112 年癌症登記報告</div>
+<div class="slide-pg">04 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 05 · 女性罹癌人數
-════════════════════════════════ -->
-<section class="slide">
-<h2 class="animate-line" style="--i:0">近十年女性罹癌人數</h2>
-<div class="danger-pill animate-line" style="--i:1"># 女性罹癌人數持續上升，醫療風險增加</div>
-<div class="teal-header animate-line" style="--i:2">近五年女性罹癌總計人數：305,387 人</div>
-<div class="chart-wrap animate-line" style="--i:3">
-<canvas id="chart-cancer"></canvas>
-</div>
-<div class="slide-sig"><span class="dot"></span>真馨守護 CIB</div>
-<div class="slide-pg">05 / 15</div>
+
+<section class="slide x-slide x-one">
+<div class="x-one-main animate-line" style="--i:0">近五年，約每 <b>39</b> 位女性<br>就有 <b class="w">1 人罹癌</b></div>
+<div class="x-dots animate-line" style="--i:1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="x-one-sub animate-line" style="--i:2">您身邊每 39 位女性親友，就可能有 1 位在這五年內確診</div>
+<div class="x-formula animate-line" style="--i:3"><span>五年新確診 <b>305,387 人</b></span><em>÷</em><span>五年平均女性人口 <b>1,184.3 萬人</b></span><em>=</em><strong>2.6%</strong></div>
+<div class="x-src">2019～2023 年合計。資料來源：國民健康署癌症登記、內政部戶政司年底人口</div>
+<div class="slide-pg">05 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 06 · 每40位就有1人
-════════════════════════════════ -->
-<section class="slide" style="justify-content:center;align-items:center;text-align:center;">
-<div>
-<div class="animate-line" style="--i:0;font-size:var(--fs-body);color:var(--ink-muted);margin-bottom:0.5em;">近五年女性罹癌總計人數 ÷ 近五年女性人口平均人數</div>
-<div class="animate-line" style="--i:1;display:flex;align-items:center;justify-content:center;gap:0.5em;font-size:2.3em;font-weight:700;flex-wrap:wrap;">
-<span>305,387 人</span><span style="color:var(--ink-muted)">÷</span>
-<span>1,168.8 萬人</span><span style="color:var(--ink-muted)">=</span>
-<span style="color:var(--rose);font-size:1.5em;font-weight:900;">2.5%</span>
-</div>
-<div class="animate-line" style="--i:2"></div>
-<div class="animate-line" style="--i:3;font-size:3em;font-weight:900;margin:0.3em 0;">
-      近五年，每 <span style="color:var(--rose);font-size:1.3em;">40</span> 位女性
-</div>
-<div class="animate-line" style="--i:4;font-size:3em;font-weight:900;margin-bottom:0.6em;">
-      就有 <span style="color:var(--rose);">一人罹癌</span>
-</div>
-<div class="animate-line" style="--i:5;font-size:var(--fs-body);color:var(--ink-muted);">您身邊 39 位女性親友中，就可能有 1 位正在面對癌症</div>
-</div>
-<div class="slide-sig"><span class="dot"></span>真馨守護 CIB</div>
-<div class="slide-pg">06 / 15</div>
-</section>
-<!-- ═══════════════════════════════
-     Slide 07 · 年齡罹癌比例
-════════════════════════════════ -->
+
 <section class="slide p7-slide">
 <h2 class="animate-line" style="--i:0">女性各年齡區間罹癌比例</h2>
 <div class="teal-header animate-line" style="--i:1">50 歲以上為女性罹癌的高峰起點</div>
@@ -284,11 +260,9 @@ requestAnimationFrame(triggerActiveChart);
 </div>
 </div>
 <div class="slide-sig"><span class="dot"></span>真馨守護 CIB</div>
-<div class="slide-pg">07 / 15</div>
+<div class="slide-pg">06 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 08 · 商品保費比較（10／20／30 年繳）
-════════════════════════════════ -->
+
 <section class="slide v13-premium-slide p8-slide">
 <div class="v13-premium-head animate-line" style="--i:0">
 <div>
@@ -341,45 +315,77 @@ requestAnimationFrame(triggerActiveChart);
 </div>
 </div>
 <div class="v13-premium-bottom animate-line" style="--i:2"><strong>重點：</strong>CIB 欄依 115.10.23 起適用之官方費率、基本保額 100 萬計算，已含繳費方式折扣 1%。20 年繳投保至 55 歲、30 年繳投保至 45 歲；各商品保障內容不同，比較時須同時考量給付差異。</div>
-<div class="slide-pg">08 / 15</div>
+<div class="slide-pg">07 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 09 · 商品介紹與四大特色（合併版）
-════════════════════════════════ -->
-<section class="slide clz-case-slide clx-female-slide">
-  <div class="clz-new-head animate-line" style="--i:0"><div><span>CIB CASE STUDY</span><h2>29,007 元不是拿來比報酬，是換取女性 100 萬風險保障</h2></div><div class="clz-person-pill"><b>30</b><span>歲富小姐</span></div></div>
-  <div class="clz-compare animate-line" style="--i:1">
-    <article class="clz-compare-card clz-bank" tabindex="0"><div class="clz-card-label">一般儲蓄｜確定性累積</div><h3>放在銀行</h3><div class="clz-equation"><b>29,007</b><span>× 20 年</span><strong>580,140 <small>元</small></strong></div><p>總累積金額（未計利息）；年繳保費已含繳費方式折扣 1%</p></article>
-    <article class="clz-compare-card clz-protect" tabindex="0"><div class="clz-card-label">真馨守護 CIB｜女性重大風險轉嫁</div><div class="clz-protect-top"><h3>用保險轉嫁風險</h3><strong>100 <small>萬基本保額</small></strong></div><div class="clz-benefit-row"><span>第 2 年罹患重度癌症</span><b>理賠 100 萬</b></div><div class="clz-benefit-row"><span>第 6 年罹患女性特定癌症</span><b>額外加給 50 萬</b></div><div class="clz-benefit-row secondary"><span>頭部創傷、燒燙傷／女性特定手術</span><b>10 萬／2 萬</b></div><div class="clz-p9-total"><span>保障給付結論</span><div><b>100萬</b>＋<b>50萬</b>＋<b>10萬</b>＋<b>2萬</b><strong>＝162萬</strong></div></div><div class="clz-return">屆滿 95 歲：標準保費 29,300 × 20 年 × 1.06 = <b>621,160</b><small>須扣除已申領之各項保險金；詳細給付依保單條款</small></div></article>
-  </div>
-  <div class="clz-insight animate-line" style="--i:2"><b>一句話結論</b> 儲蓄處理確定需求；CIB 處理女性可能突然發生、且金額龐大的癌症與特定風險。</div><div class="slide-pg">09 / 15</div>
+
+<section class="slide x-slide">
+<h2 class="animate-line" style="--i:0">29,007 元不是拿來比報酬，是換取 100 萬風險保障</h2>
+<div class="x-lead animate-line" style="--i:1">以 30 歲富小姐為例：基本保額 100 萬、20 年繳、年繳 29,007 元（已含繳費方式折扣 1%）</div>
+<div class="x-case animate-line" style="--i:2">
+<div class="x-panel x-bank"><div class="x-panel-title">20 年共繳多少，可領回多少</div>
+<div class="x-eq"><span>29,007 × 20 年，共繳</span><b>580,140<small> 元</small></b><em>同一筆錢放銀行，累積也是這個金額（未計利息）</em></div>
+<div class="x-mat"><span>CIB 期間沒有理賠<br>滿 95 歲領回</span><b>621,160<small> 元</small></b><em>標準保費 29,300 × 20 年 × 1.06；已領保險金須扣除</em></div>
+</div>
+<div class="x-protect">
+<div class="x-hero"><div class="x-hero-t">第 6 年起，首次確診女性特定癌症（重度）</div>
+<div class="x-sum"><span><b>100</b>萬<small>重度癌症</small></span><i>＋</i><span><b>50</b>萬<small>特定癌症加碼</small></span><i>＝</i><strong><b>150</b>萬</strong></div>
+<div class="x-hero-n">同一次確診一起給付，之後各期保費免繳</div></div>
+<div class="x-two"><div><span>嚴重頭部創傷<br>或嚴重第三度燒燙傷</span><b>10<small> 萬</small></b></div><div><span>女性特定手術</span><b>2<small> 萬</small></b></div><div class="t"><span>各項都發生時<br>加總最高</span><b>162<small> 萬</small></b></div></div>
+</div></div>
+<div class="x-know animate-line" style="--i:3"><b>投保前要知道</b><span>癌症等待期 90 天</span><span>第 1 年確診：給付年繳保費總和 × 1.06</span><span>第 2～5 年特定癌症加碼 10～40%</span><span>各項給付限一次</span><span>本保險無解約金</span></div>
+<div class="slide-pg">08 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 10 · CIB 理賠時間軸圖
-════════════════════════════════ -->
-<section class="slide p10-image-slide clx-female-slide">
-  <img class="p10-timeline-image" src="p10-timeline-cib.png" alt="CIB 女性理賠與保費豁免時間軸">
-  <div class="slide-pg">10 / 15</div>
+
+<section class="slide x-slide">
+<h2 class="animate-line" style="--i:0">一張保單，陪富小姐走過的風險</h2>
+<div class="x-lead animate-line" style="--i:1">情境示意：30 歲投保、基本保額 100 萬、20 年繳</div>
+<div class="x-tl animate-line" style="--i:2">
+<div class="x-node"><div class="a">30 歲<small>第 1 年</small></div><div class="d"></div><div class="x-card"><span class="k">開始投保</span><b>29,007<small> 元／年</small></b><p>癌症等待期 90 天</p></div></div>
+<div class="x-node big"><div class="a">35 歲<small>第 6 年</small></div><div class="d"></div><div class="x-card"><span class="k">首次確診女性特定癌症（重度）</span><b>150<small> 萬元</small></b><p>重度癌症 100 萬＋加碼 50 萬</p><div class="w">之後保費免繳，保障繼續</div></div></div>
+<div class="x-node"><div class="a">40 歲<small>第 11 年</small></div><div class="d"></div><div class="x-card"><span class="k">意外造成嚴重頭部創傷</span><b>10<small> 萬元</small></b><p>特定傷病保險金</p></div></div>
+<div class="x-node"><div class="a">60 歲<small>第 31 年</small></div><div class="d"></div><div class="x-card"><span class="k">尿失禁手術</span><b>2<small> 萬元</small></b><p>特定手術保險金</p></div></div>
+</div>
+<div class="x-result animate-line" style="--i:3"><span>實際繳費 6 年<b>約 17.4 萬元</b></span><i>→</i><span>理賠合計<b class="g">162 萬元</b></span></div>
+<div class="x-src">各項給付限一次，依保單條款認定。本例已領金額高於滿期金，95 歲時不再給付祝壽保險金。</div>
+<div class="slide-pg">09 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 12 · 特定癌症 / 手術 / 傷病
-════════════════════════════════ -->
-<section class="slide p11-rebuild-slide">
-<div class="p11-title">常見癌症療法</div>
-<div class="p11-overview"><table class="p11-table p11-traditional"><thead><tr><th>療法</th><th>外科手術</th><th>化學治療</th><th>放射治療</th></tr></thead><tbody><tr><th>原理</th><td>切除腫瘤</td><td>以藥物抑制腫瘤細胞生長</td><td>以輻射抑制腫瘤細胞生長</td></tr><tr><th>介紹</th><td>在癌細胞未擴散時，能有效清除</td><td>能攻擊已擴散的癌細胞，但治療同時也會影響正常細胞</td><td>適用於特定腫瘤部位，但治療同時也會影響正常細胞</td></tr><tr><th>費用</th><td>健保給付</td><td>健保給付</td><td>健保給付</td></tr></tbody></table><table class="p11-table p11-modern"><thead><tr><th>達文西手術</th><th>標靶藥物</th><th>免疫細胞</th><th>精準放射治療<small>（質子／重粒子／硼中子捕獲）</small></th></tr></thead><tbody><tr><td>機械手臂微創手術</td><td>精準攻擊特定細胞</td><td>利用藥物促使自身免疫系統抗癌</td><td>更精準攻擊癌細胞</td></tr><tr><td>經由電腦控制機械手臂執行手術，降低出血、縮短復原期</td><td>避免攻擊正常細胞，副作用較小</td><td>更具專一性的個人化醫療，副作用低</td><td>降低正常組織輻射劑量及副作用</td></tr><tr><td>15～25萬</td><td>50～200萬</td><td>87～180萬</td><td>30～140萬</td></tr></tbody></table></div>
-<div class="p11-type-row"><div>傳統療法</div><div>新式療法 <span>WIN</span></div></div>
-<div class="p11-lower"><section class="p11-detail p11-target"><h3><span>不須住院</span>標靶藥物</h3><div class="p11-detail-head"><span>常見標靶藥物</span><span>適用癌症</span><span>費用</span></div><div class="p11-detail-row"><b>賀癌平</b><span>乳癌、胃癌</span><strong>70～80萬元</strong></div><div class="p11-detail-row"><b>癌思停</b><span>大腸直腸癌、乳癌、肺癌</span><strong>200～210萬元</strong></div><div class="p11-detail-row"><b>蕾莎瓦</b><span>肝癌、腎細胞癌</span><strong>216～240萬元</strong></div></section><section class="p11-detail p11-immune"><h3><span>不須住院</span>免疫細胞治療</h3><div class="p11-detail-head"><span>項目</span><span>適用癌症（實體癌第四期）</span><span>費用</span></div><div class="p11-detail-row"><b>CIK</b><span>鼻咽癌、食道癌、乳癌等...</span><strong>一個療程6劑<br/>共收取87萬元</strong></div><div class="p11-detail-row"><b>NK</b><span>結腸直腸癌、肺癌、乳癌等...</span><strong>一個療程6劑<br/>共收取150萬元</strong></div><div class="p11-detail-row"><b>DC</b><span>胰臟癌、攝護腺癌、頭頸癌等...</span><strong>一個療程10劑<br/>共收取180萬元</strong></div></section><section class="p11-detail p11-radiation"><h3><span>不須住院</span>精準放射治療</h3><div class="p11-detail-head"><span>項目</span><span>費用</span></div><div class="p11-detail-row"><b>質子</b><strong>30～120萬元</strong></div><div class="p11-detail-row"><b>重粒子</b><strong>60～140萬元</strong></div><div class="p11-detail-row"><b>硼中子捕獲</b><strong>55～60萬元</strong></div></section></div>
-<div class="slide-pg">11 / 15</div>
+
+<section class="slide x-slide">
+<h2 class="animate-line" style="--i:0">這 11 種女性癌症，第 6 年起再加 <span class="x-main">50%</span></h2>
+<div class="x-lead animate-line" style="--i:1">首次罹患重度癌症，且屬於下列項目，除重度癌症保險金外另外加碼</div>
+<div class="x-spec animate-line" style="--i:2">
+<div><div class="x-big4"><div><b>乳癌</b><span>C50</span></div><div><b>子宮頸癌</b><span>C53</span></div><div><b>子宮體癌</b><span>C54</span></div><div><b>卵巢癌</b><span>C56</span></div></div>
+<div class="x-rest"><div><b>皮膚惡性黑色素瘤</b><span>C43</span></div><div><b>其他皮膚癌</b><span>C44</span></div><div><b>外陰癌</b><span>C51</span></div><div><b>陰道癌</b><span>C52</span></div><div><b>未明示部位子宮癌</b><span>C55</span></div><div><b>其他女性生殖器官癌</b><span>C57</span></div><div><b>胎盤癌</b><span>C58</span></div></div></div>
+<div class="x-panel"><div class="x-panel-title">保額 100 萬，不同年度確診可領（萬元）</div>
+<div class="x-ramp"><div style="--h:10"><b>110</b><i><u></u></i><span>第 2 年<small>加碼 10%</small></span></div><div style="--h:20"><b>120</b><i><u></u></i><span>第 3 年<small>加碼 20%</small></span></div><div style="--h:30"><b>130</b><i><u></u></i><span>第 4 年<small>加碼 30%</small></span></div><div style="--h:40"><b>140</b><i><u></u></i><span>第 5 年<small>加碼 40%</small></span></div><div style="--h:50"><b>150</b><i><u></u></i><span>第 6 年起<small>加碼 50%</small></span></div></div>
+<div class="x-key"><i class="b"></i>重度癌症 100 萬<i class="p"></i>特定癌症加碼</div></div>
+</div>
+<div class="x-src">C 開頭為 ICD-10-CM 編碼，正式認定以保單條款為準。男性版 CIA 為結腸、直腸、攝護腺、膀胱等 9 項。</div>
+<div class="slide-pg">10 / 14</div>
 </section>
-<!-- ═══════════════════════════════
-     Slide 12 · 男性十大癌症 + 自費缺口（由上到下）
-════════════════════════════════ -->
-<section class="slide v11-cost-slide v12-vertical">
-<div class="v12-cost-head"><h2 class="v12-cost-title">女性十大癌症與主要自費缺口</h2><div class="v12-cost-sub">女性常見癌症排行與自費缺口整理；右側金額為常見區間，實際依病況與治療方式而異。</div></div>
-<div class="v12-cancer-list"><div class="v12-cancer-row top3"><div class="v12-rank">1</div><div class="v12-name">乳癌</div><div class="v12-risk">女性最常見癌症之一，早期治療選擇多，自費項目多。</div><div class="v12-costs"><span class="v12-chip"><b>標靶HER2+</b><span>70～120萬/療程</span></span><span class="v12-chip"><b>乳房重建</b><span>15～30萬/單側</span></span><span class="v12-chip"><b>達文西</b><span>20～25萬</span></span></div></div><div class="v12-cancer-row top3"><div class="v12-rank">2</div><div class="v12-name">肺癌</div><div class="v12-risk">女性患者增加，不吸菸族群也要重視早期篩檢。</div><div class="v12-costs"><span class="v12-chip"><b>第三代標靶</b><span>200～250萬/年</span></span><span class="v12-chip"><b>免疫治療</b><span>300～600萬/年</span></span><span class="v12-chip"><b>質子治療</b><span>80～100萬/療程</span></span></div></div><div class="v12-cancer-row top3"><div class="v12-rank">3</div><div class="v12-name">大腸癌</div><div class="v12-risk">飲食西化與生活型態相關，早期發現治癒率高。</div><div class="v12-costs"><span class="v12-chip"><b>標靶藥物</b><span>100～200萬/年</span></span><span class="v12-chip"><b>達文西</b><span>18～25萬</span></span></div></div><div class="v12-cancer-row"><div class="v12-rank">4</div><div class="v12-name">甲狀腺癌</div><div class="v12-risk">女性常見，治療期長，術式與追蹤成本需留意。</div><div class="v12-costs"><span class="v12-chip"><b>達文西經口/腋下</b><span>16～21萬</span></span><span class="v12-chip"><b>消融術</b><span>6～15萬</span></span></div></div><div class="v12-cancer-row"><div class="v12-rank">5</div><div class="v12-name">子宮體癌</div><div class="v12-risk">與荷爾蒙、肥胖、年齡相關，手術與基因檢測常見。</div><div class="v12-costs"><span class="v12-chip"><b>達文西全子宮</b><span>16～20萬</span></span><span class="v12-chip"><b>基因檢測</b><span>5～15萬</span></span></div></div><div class="v12-cancer-row"><div class="v12-rank">6</div><div class="v12-name">肝癌</div><div class="v12-risk">與病毒性肝炎、肝硬化相關，標靶與栓塞費用高。</div><div class="v12-costs"><span class="v12-chip"><b>標靶藥物</b><span>100～150萬/年</span></span><span class="v12-chip"><b>栓塞治療</b><span>10～20萬</span></span></div></div><div class="v12-cancer-row"><div class="v12-rank">7</div><div class="v12-name">卵巢癌</div><div class="v12-risk">早期症狀不明顯，常需長期藥物與手術治療。</div><div class="v12-costs"><span class="v12-chip"><b>PARP抑制劑</b><span>100～150萬/年</span></span><span class="v12-chip"><b>達文西減瘤</b><span>20～30萬</span></span></div></div><div class="v12-cancer-row"><div class="v12-rank">8</div><div class="v12-name">皮膚癌</div><div class="v12-risk">特定類型治療選項多，自費雷射與標靶需準備。</div><div class="v12-costs"><span class="v12-chip"><b>雷射/顯微手術</b><span>5～15萬</span></span><span class="v12-chip"><b>免疫/標靶</b><span>100萬起</span></span></div></div><div class="v12-cancer-row"><div class="v12-rank">9</div><div class="v12-name">子宮頸癌</div><div class="v12-risk">可篩檢可預防，但治療仍可能需要手術與合併治療。</div><div class="v12-costs"><span class="v12-chip"><b>達文西根除術</b><span>20～25萬</span></span><span class="v12-chip"><b>化放療標靶</b><span>50～80萬</span></span></div></div><div class="v12-cancer-row"><div class="v12-rank">10</div><div class="v12-name">胃癌</div><div class="v12-risk">早期症狀容易被忽略，晚期治療常需免疫或標靶。</div><div class="v12-costs"><span class="v12-chip"><b>免疫/標靶</b><span>150～250萬/年</span></span><span class="v12-chip"><b>微創切除</b><span>15～25萬</span></span></div></div></div>
-<div class="v12-cost-footer"><span><strong>呈現邏輯：</strong>十大罹癌排行由上到下，費用缺口由右側補強。</span><span>實際醫療費用仍依病況、治療方式、醫院與個別用藥而異。</span></div>
-<div class="slide-pg">12 / 15</div>
+
+<section class="slide x-slide">
+<h2 class="animate-line" style="--i:0">新式療法選擇變多，自費金額也變高</h2>
+<div class="x-trad animate-line" style="--i:1"><b>傳統療法<small>健保給付</small></b><span><strong>外科手術</strong>切除腫瘤</span><span><strong>化學治療</strong>用藥物抑制癌細胞生長</span><span><strong>放射治療</strong>用輻射抑制癌細胞生長</span></div>
+<div class="x-new animate-line" style="--i:2">
+<article><header><h3>達文西手術</h3><b>15～30<small> 萬</small></b></header><ul><li><div><b>乳癌</b></div><strong>20～25 萬</strong></li><li><div><b>大腸癌</b></div><strong>18～25 萬</strong></li><li><div><b>甲狀腺癌</b></div><strong>16～21 萬</strong></li><li><div><b>子宮體癌</b></div><strong>16～20 萬</strong></li><li><div><b>卵巢癌</b></div><strong>20～30 萬</strong></li></ul></article>
+<article><header><h3>標靶藥物</h3><b>70～250<small> 萬</small></b></header><ul><li><div><b>賀癌平</b><span>乳癌、胃癌</span></div><strong>70～80 萬</strong></li><li><div><b>癌思停</b><span>大腸直腸癌、乳癌、肺癌</span></div><strong>200～210 萬</strong></li><li><div><b>蕾莎瓦</b><span>肝癌、腎細胞癌</span></div><strong>216～240 萬</strong></li></ul></article>
+<article><header><h3>免疫細胞治療</h3><b>87～180<small> 萬</small></b></header><ul><li><div><b>CIK</b><span>鼻咽癌、食道癌、乳癌等｜6劑</span></div><strong>87 萬</strong></li><li><div><b>NK</b><span>結腸直腸癌、肺癌、乳癌等｜6劑</span></div><strong>150 萬</strong></li><li><div><b>DC</b><span>胰臟癌、攝護腺癌、頭頸癌等｜10劑</span></div><strong>180 萬</strong></li></ul></article>
+<article><header><h3>精準放射治療</h3><b>30～140<small> 萬</small></b></header><ul><li><div><b>質子</b><span></span></div><strong>30～120 萬</strong></li><li><div><b>重粒子</b><span></span></div><strong>60～140 萬</strong></li><li><div><b>硼中子捕獲</b><span></span></div><strong>55～60 萬</strong></li></ul></article>
+</div>
+<div class="x-know animate-line" style="--i:3"><b>為什麼要先準備</b><span>標靶、免疫細胞、精準放射多可不住院進行，只靠住院型保障可能不夠</span></div>
+<div class="x-src">金額為常見自費區間，非官方定價；是否適用、健保給付與實際費用，依病況及醫院說明為準</div>
+<div class="slide-pg">11 / 14</div>
 </section>
+
+<section class="slide x-slide">
+<h2 class="animate-line" style="--i:0">女性十大癌症與主要自費缺口</h2>
+<div class="x-top3 animate-line" style="--i:1"><article><i>1</i><h3>乳癌</h3><p>女性發生率第 1 位；早期治療選擇多，自費項目也多。</p><div class="x-chips"><span><em>標靶HER2+</em>70～120萬/療程</span><span><em>乳房重建</em>15～30萬/單側</span><span><em>達文西</em>20～25萬</span></div></article><article><i>2</i><h3>肺癌</h3><p>女性患者增加，不吸菸族群也要重視早期篩檢。</p><div class="x-chips"><span><em>第三代標靶</em>200～250萬/年</span><span><em>免疫治療</em>300～600萬/年</span><span><em>質子治療</em>80～100萬/療程</span></div></article><article><i>3</i><h3>大腸癌</h3><p>飲食西化與生活型態相關，早期發現治癒率高。</p><div class="x-chips"><span><em>標靶藥物</em>100～200萬/年</span><span><em>達文西</em>18～25萬</span></div></article></div>
+<div class="x-list animate-line" style="--i:2"><div><i>4</i><h3>甲狀腺癌</h3><div class="x-chips"><span><em>達文西經口/腋下</em>16～21萬</span><span><em>消融術</em>6～15萬</span></div><p>女性常見，治療期長，術式與追蹤成本需留意。</p></div><div><i>5</i><h3>子宮體癌</h3><div class="x-chips"><span><em>達文西全子宮</em>16～20萬</span><span><em>基因檢測</em>5～15萬</span></div><p>與荷爾蒙、肥胖、年齡相關，手術與基因檢測常見。</p></div><div><i>6</i><h3>肝癌</h3><div class="x-chips"><span><em>標靶藥物</em>100～150萬/年</span><span><em>栓塞治療</em>10～20萬</span></div><p>與病毒性肝炎、肝硬化相關，標靶與栓塞費用高。</p></div><div><i>7</i><h3>卵巢癌</h3><div class="x-chips"><span><em>PARP抑制劑</em>100～150萬/年</span><span><em>達文西減瘤</em>20～30萬</span></div><p>早期症狀不明顯，常需長期藥物與手術治療。</p></div><div><i>8</i><h3>皮膚癌</h3><div class="x-chips"><span><em>雷射/顯微手術</em>5～15萬</span><span><em>免疫/標靶</em>100萬起</span></div><p>特定類型治療選項多，自費雷射與標靶需準備。</p></div><div><i>9</i><h3>胃癌</h3><div class="x-chips"><span><em>免疫/標靶</em>150～250萬/年</span><span><em>微創切除</em>15～25萬</span></div><p>早期症狀容易被忽略，晚期治療常需免疫或標靶。</p></div><div><i>10</i><h3>子宮頸癌</h3><div class="x-chips"><span><em>達文西根除術</em>20～25萬</span><span><em>化放療標靶</em>50～80萬</span></div><p>可篩檢可預防，但治療仍可能需要手術與合併治療。</p></div></div>
+<div class="x-src">排名：衛生福利部 112 年癌症登記報告（標準化發生率）。金額為常見自費區間，非官方定價，依病況與醫院而異</div>
+<div class="slide-pg">12 / 14</div>
+</section>
+
 <section class="slide closing pdf-full-slide pdf-clean">
 <img alt="女性專屬癌症險收束圖檔" src="img2.jpg"/>
 <div class="closing-overlay"></div>
@@ -391,65 +397,6 @@ requestAnimationFrame(triggerActiveChart);
 </div>
 </section>
 
-<!-- ═══ Slide 14 · 特定癌症 +50% 對照 ═══ -->
-<section class="slide cc-plus-slide">
-  <div class="cc-plus-kicker">CIB × CIA｜條款重點一頁看懂</div>
-  <div class="cc-plus-hero">
-    <div>
-      <h2>哪些特定癌症，會<span>再加 50%</span>？</h2>
-      <p>首次罹患下列癌症（重度），除癌症（重度）保險金外另給付：第 2 年 10%、第 3 年 20%、第 4 年 30%、第 5 年 40%，第 6 保單年度起為基本保額 50%。</p>
-    </div>
-    <div class="cc-plus-seal" aria-label="額外給付基本保額百分之五十">
-      <strong>+50%</strong>
-      <span>基本保額</span>
-    </div>
-  </div>
-
-  <div class="cc-plus-panels">
-    <article class="cc-plus-panel female">
-      <header>
-        <div><span class="cc-plus-gender">女性 CIB</span><strong>11 項特定癌症</strong></div>
-        <b>第 2 年起加碼・第 6 年起 50%</b>
-      </header>
-      <div class="cc-plus-list">
-        <div><b>C43</b><span>皮膚惡性黑色素瘤</span></div>
-        <div><b>C44</b><span>皮膚之其他及未明示惡性腫瘤</span></div>
-        <div><b>C50</b><span>乳房惡性腫瘤</span></div>
-        <div><b>C51</b><span>外陰惡性腫瘤</span></div>
-        <div><b>C52</b><span>陰道惡性腫瘤</span></div>
-        <div><b>C53</b><span>子宮頸惡性腫瘤</span></div>
-        <div><b>C54</b><span>子宮體惡性腫瘤</span></div>
-        <div><b>C55</b><span>未明示部位子宮惡性腫瘤</span></div>
-        <div><b>C56</b><span>卵巢惡性腫瘤</span></div>
-        <div><b>C57</b><span>其他及未明示女性生殖器官惡性腫瘤</span></div>
-        <div><b>C58</b><span>胎盤惡性腫瘤</span></div>
-      </div>
-    </article>
-
-    <article class="cc-plus-panel male">
-      <header>
-        <div><span class="cc-plus-gender">男性 CIA</span><strong>9 項特定癌症</strong></div>
-        <b>第 2 年起加碼・第 6 年起 50%</b>
-      </header>
-      <div class="cc-plus-list">
-        <div><b>C18</b><span>結腸惡性腫瘤</span></div>
-        <div><b>C19</b><span>直腸乙狀結腸連接處惡性腫瘤</span></div>
-        <div><b>C20</b><span>直腸惡性腫瘤</span></div>
-        <div><b>C21</b><span>肛門及肛門管惡性腫瘤</span></div>
-        <div><b>C60</b><span>陰莖惡性腫瘤</span></div>
-        <div><b>C61</b><span>攝護腺惡性腫瘤</span></div>
-        <div><b>C62</b><span>睪丸惡性腫瘤</span></div>
-        <div><b>C63</b><span>其他及未明示男性生殖器官惡性腫瘤</span></div>
-        <div><b>C67</b><span>膀胱惡性腫瘤</span></div>
-      </div>
-    </article>
-  </div>
-
-  <div class="cc-plus-note"><b>重點：</b>不是所有癌症都加碼；須符合上列 ICD-10-CM 編碼及保單條款定義，正式認定以保單條款為準。</div>
-  <div class="slide-pg">14 / 15</div>
-</section>
-
-<!-- ═══ Slide 15 · 保費試算 ═══ -->
 <section class="slide clz-calc-slide">
 <div class="cc-top">
   <h2>保費試算</h2>
@@ -665,7 +612,7 @@ requestAnimationFrame(triggerActiveChart);
     <small>正式認定仍以保單條款與 ICD-10-CM 編碼為準。</small>
   </div>
 </div>
-<div class="slide-pg">15 / 15</div>
+<div class="slide-pg">14 / 14</div>
 </section>
 </div><!-- /.deck -->
 <!-- Control Bar -->
@@ -673,14 +620,14 @@ requestAnimationFrame(triggerActiveChart);
 <button onclick="prev()" title="上一張 ←">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
 </button>
-<span class="counter" id="counter">1 / 15</span>
+<span class="counter" id="counter">1 / 14</span>
 <button onclick="next()" title="下一張 →">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>
 </button>
 <button onclick="toggleMode()" title="投影片 ↔ 捲動">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"></path></svg>
 </button>
-<button onclick="downloadFullDeckPDF('CIB')" title="下載整份 PDF（15頁）">
+<button onclick="downloadFullDeckPDF('CIB')" title="下載整份 PDF（14頁）">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5"></path><path d="M5 21h14a2 2 0 002-2v-3M3 16v3a2 2 0 002 2"></path></svg>
 </button>
 <button onclick="toggleGrid()" title="光桌一覽 G">
@@ -693,9 +640,9 @@ requestAnimationFrame(triggerActiveChart);
 </div>
 <script src="assets/vendor/html2canvas.min.js"></script>
 <script src="assets/vendor/jspdf.umd.min.js"></script>
-<script src="pdf-export.js"></script>
+<script src="pdf-export.js?v=20261222r"></script>
 <script src="calc.js?v=20261222c"></script>
-<script src="script.js?v=20261222f"></script>
+<script src="script.js?v=20261222r"></script>
 <script>setCalcProduct('CIB');</script>
 </body>
 </html>
